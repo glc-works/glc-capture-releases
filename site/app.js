@@ -1,23 +1,23 @@
 (() => {
   const REPO = 'glc-works/glc-capture-releases';
   const RELEASES_URL = `https://github.com/${REPO}/releases`;
-  const FALLBACK_TAG = 'v0.7.0-beta';
+  const FALLBACK_TAG = 'v0.8.0-beta';
   const PLUGIN_CATALOG_DEEPLINK = 'glccapture://plugin?catalog=https://glc-works.github.io/glc-capture-releases/plugins/catalog.json';
   const FALLBACK_ASSETS = {
     arm64: {
-      url: `${RELEASES_URL}/download/${FALLBACK_TAG}/glc-capture-${FALLBACK_TAG}-arm64-v8a-debug.apk`,
-      size: '14.27 MB',
-      name: `glc-capture-${FALLBACK_TAG}-arm64-v8a-debug.apk`,
+      url: `${RELEASES_URL}/download/${FALLBACK_TAG}/glc-capture-${FALLBACK_TAG}-arm64-v8a-release.apk`,
+      size: '12.59 MB',
+      name: `glc-capture-${FALLBACK_TAG}-arm64-v8a-release.apk`,
     },
     armv7: {
-      url: `${RELEASES_URL}/download/${FALLBACK_TAG}/glc-capture-${FALLBACK_TAG}-armeabi-v7a-debug.apk`,
-      size: '12.34 MB',
-      name: `glc-capture-${FALLBACK_TAG}-armeabi-v7a-debug.apk`,
+      url: `${RELEASES_URL}/download/${FALLBACK_TAG}/glc-capture-${FALLBACK_TAG}-armeabi-v7a-release.apk`,
+      size: '10.67 MB',
+      name: `glc-capture-${FALLBACK_TAG}-armeabi-v7a-release.apk`,
     },
     universal: {
-      url: `${RELEASES_URL}/download/${FALLBACK_TAG}/glc-capture-${FALLBACK_TAG}-universal-debug.apk`,
-      size: '34.84 MB',
-      name: `glc-capture-${FALLBACK_TAG}-universal-debug.apk`,
+      url: `${RELEASES_URL}/download/${FALLBACK_TAG}/glc-capture-${FALLBACK_TAG}-universal-release.apk`,
+      size: '33.17 MB',
+      name: `glc-capture-${FALLBACK_TAG}-universal-release.apk`,
     },
     checksums: {
       url: `${RELEASES_URL}/download/${FALLBACK_TAG}/SHA256SUMS.txt`,
@@ -45,7 +45,7 @@
       spec_privacy_label: 'Ekosistem Plugin',
       spec_privacy_val: 'JSON non-APK · BYOR & QR',
       spec_size_label: 'Ukuran APK ARM64',
-      spec_size_val: '14.27 MB · Android 8.0+',
+      spec_size_val: '12.59 MB · Android 8.0+',
       preview_label: 'Simulasi Ekspor Langsung',
       mode_clean: 'Clean',
       mode_stamped: 'Stamped',
@@ -98,7 +98,7 @@
       meta_package: 'Package ID',
       meta_minsdk: 'Minimal OS',
       meta_signing: 'Tanda tangan',
-      meta_signing_val: 'Debug pre-release (Beta)',
+      meta_signing_val: 'Release-signed (RSA-4096)',
       obtainium_label: 'Tautan GitHub Releases / Obtainium:',
       catalog_label: 'Katalog Plugin Starter (BYOR):',
       adb_label: 'Pasang via ADB (USB debugging):',
@@ -176,7 +176,7 @@
       spec_privacy_label: 'Plugin Ecosystem',
       spec_privacy_val: 'Non-APK JSON · BYOR & QR',
       spec_size_label: 'ARM64 APK Size',
-      spec_size_val: '14.27 MB · Android 8.0+',
+      spec_size_val: '12.59 MB · Android 8.0+',
       preview_label: 'Live Export Simulator',
       mode_clean: 'Clean',
       mode_stamped: 'Stamped',
@@ -229,7 +229,7 @@
       meta_package: 'Package ID',
       meta_minsdk: 'Minimum OS',
       meta_signing: 'Signing',
-      meta_signing_val: 'Debug pre-release (Beta)',
+      meta_signing_val: 'Release-signed (RSA-4096)',
       obtainium_label: 'GitHub Releases / Obtainium URL:',
       catalog_label: 'Starter Plugin Catalog (BYOR):',
       adb_label: 'Install via ADB (USB debugging):',
