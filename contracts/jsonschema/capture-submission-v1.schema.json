@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.glc.works/capture/capture-submission-v1.schema.json",
+  "title": "GLC Capture Submission v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "idempotency_key",
+    "target_product",
+    "tenant_id",
+    "export_variant",
+    "user_consent",
+    "artifact"
+  ],
+  "properties": {
+    "schema": {"const": "glc.capture.submission.v1"},
+    "idempotency_key": {"type": "string", "minLength": 8, "maxLength": 128},
+    "target_product": {
+      "enum": ["company_book", "command_hub", "glc_workspace", "ai_mcp"]
+    },
+    "tenant_id": {"type": "string", "minLength": 1},
+    "export_variant": {"enum": ["clean", "stamped", "original"]},
+    "user_consent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["granted", "consented_at_device"],
+      "properties": {
+        "granted": {"const": true},
+        "consented_at_device": {"type": "string", "format": "date-time"}
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "required": [
+        "schema",
+        "artifact_id",
+        "source",
+        "capture_mode",
+        "created_at_device",
+        "original",
+        "location",
+        "form",
+        "ocr",
+        "provenance",
+        "organization"
+      ]
+    },
+    "ocr_result_ref": {"type": ["string", "null"]},
+    "upload_refs": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "original_url": {"type": ["string", "null"]},
+            "rendered_url": {"type": ["string", "null"]},
+            "pdf_url": {"type": ["string", "null"]}
+          }
+        },
+        {"type": "null"}
+      ]
+    },
+    "note": {"type": ["string", "null"]}
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "engine": "apple-vision",
+  "language": "id",
+  "text": "Pekerjaan jembatan",
+  "blocks": [
+    {"text": "Pekerjaan jembatan", "polygon": [[0.10, 0.20], [0.70, 0.20], [0.70, 0.27], [0.10, 0.27]], "confidence": 0.95}
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "glc.capture.plugin.v1",
+  "plugin_id": "glc.plugin.construction-qa",
+  "version": "1.0.0",
+  "name": "Construction & Bridge Field QA",
+  "description": "Structured civil/infrastructure inspection pack with asset QR auto-fill, high-contrast site stamp panel, and CommandHub field report draft connector.",
+  "author": "GLC Works",
+  "category": "inspection",
+  "capabilities": [
+    "form_schema",
+    "stamp_preset",
+    "connector_preset",
+    "qr_rules",
+    "ocr_extractors"
+  ],
+  "form_schema": {
+    "schema_id": "glc.plugin.construction-qa.form",
+    "version": 1,
+    "title": "Site Inspection QA",
+    "fields": [
+      { "key": "site_code", "type": "qr", "required": false, "overlay": true },
+      { "key": "structure_name", "type": "text", "required": false, "overlay": true },
+      { "key": "severity", "type": "choice", "required": false, "options": ["ok", "minor", "major", "critical"], "overlay": true },
+      { "key": "requires_followup", "type": "boolean", "required": false, "overlay": false },
+      { "key": "notes", "type": "multiline", "required": false, "overlay": false }
+    ],
+    "overlay": {
+      "layout": "bottom_panel",
+      "fields": ["site_code", "structure_name", "severity"]
+    }
+  },
+  "stamp_preset": {
+    "header_label": "GLC CAPTURE · SITE QA",
+    "accent_hex": "#B45309",
+    "show_gps": true,
+    "show_timestamp": true,
+    "show_plugin_badge": true
+  },
+  "connector_preset": {
+    "label": "CommandHub Field QA Draft",
+    "target_product": "commandhub",
+    "endpoint_hint": "https://api.glc.works/capture",
+    "requires_bearer_token": true,
+    "consent_notice": "Stages an inspection draft with explicit user consent before submission."
+  },
+  "qr_rules": [
+    {
+      "field_key": "site_code",
+      "regex": "(?i)^(?:SITE|ASSET|BRG)[:/-]([A-Z0-9_-]{2,40})$",
+      "group": 1
+    }
+  ],
+  "ocr_extractors": [
+    {
+      "field_key": "site_code",
+      "label": "Site / Asset Code",
+      "regex": "(?i)\\b((?:KM|BRG|SITE|STA)[\\s-]?[0-9A-Z]{2,16})\\b",
+      "group": 1
+    }
+  ]
+}

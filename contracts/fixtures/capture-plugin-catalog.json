@@ -1,0 +1,42 @@
+{
+  "schema": "glc.capture.plugin_catalog.v1",
+  "catalog_id": "glc.works.official-starter",
+  "name": "GLC Capture Official Starter Plugins",
+  "updated_at": "2026-12-07T00:00:00Z",
+  "plugins": [
+    {
+      "plugin_id": "glc.plugin.rex-expense",
+      "version": "1.0.0",
+      "name": "Rex Receipt & Expense Capture",
+      "description": "Offline receipt capture pack with automatic Indonesian/English OCR extraction for total amount & invoice number, QR tax-invoice capture, and explicit draft connector for CompanyBook / Rex.",
+      "author": "GLC Works",
+      "category": "finance",
+      "capabilities": [
+        "form_schema",
+        "stamp_preset",
+        "connector_preset",
+        "qr_rules",
+        "ocr_extractors"
+      ],
+      "manifest_url": "https://glc-works.github.io/glc-capture-releases/plugins/capture-plugin-rex-expense.json",
+      "sha256": "2a51646132c43e6d23f03459c428f0995990a7556071340886d42159ef437e43"
+    },
+    {
+      "plugin_id": "glc.plugin.construction-qa",
+      "version": "1.0.0",
+      "name": "Construction & Bridge Field QA",
+      "description": "Structured civil/infrastructure inspection pack with asset QR auto-fill, high-contrast site stamp panel, and CommandHub field report draft connector.",
+      "author": "GLC Works",
+      "category": "inspection",
+      "capabilities": [
+        "form_schema",
+        "stamp_preset",
+        "connector_preset",
+        "qr_rules",
+        "ocr_extractors"
+      ],
+      "manifest_url": "https://glc-works.github.io/glc-capture-releases/plugins/capture-plugin-construction-qa.json",
+      "sha256": "66c35c7a7299fd2bb552f14c431b159840fdf6dcc557b2f4b778999567f48daf"
+    }
+  ]
+}

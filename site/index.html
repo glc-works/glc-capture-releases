@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLC Capture — Kamera Lapangan &amp; Data Terstruktur Offline-First</title>
+  <meta name="description" content="GLC Capture adalah aplikasi kamera native offline-first untuk Android, iOS, dan HarmonyOS NEXT. Foto asli ber-SHA-256, ekspor Clean bebas EXIF GPS, OCR &amp; QR lokal, FormSchema v1, Scan-to-PDF, dan mode Managed Capture.">
+  <meta property="og:title" content="GLC Capture — Capture once. Understand locally. Act anywhere.">
+  <meta property="og:description" content="Kamera lapangan offline-first dengan OCR lokal, QR, form dinamis, ekspor Clean bebas GPS, dan kontrak JSON lintas platform.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="GLC Capture Home">
+        <img class="brand-mark" src="favicon.svg" alt="" width="32" height="32">
+        <span>GLC Capture</span>
+        <span class="brand-ver js-version-tag">v0.5.0-beta</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#features" data-i18n="nav_features">Fitur</a>
+        <a href="#download" data-i18n="nav_download">Unduh</a>
+        <a href="#guide" data-i18n="nav_guide">Cara Pasang</a>
+        <a href="#contracts" data-i18n="nav_contracts">Kontrak</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Pilih bahasa">
+          <button type="button" class="lang-btn active" data-lang="id">ID</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <a class="nav-cta" href="#download" data-i18n="nav_cta">Unduh APK</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow" data-i18n="eyebrow">Gratis · Offline-First · Ekosistem Plugin Terbuka</p>
+          <h1 data-i18n="hero_title">Kamera lapangan gratis dengan ekosistem plugin modular.</h1>
+          <p class="hero-lead" data-i18n="hero_lead">
+            GLC Capture adalah aplikasi kamera native gratis yang langsung siap pakai tanpa akun dan tanpa internet. Foto asli tetap utuh ber-SHA-256, dilengkapi GPS opsional, OCR &amp; QR lokal, ekspor Clean bebas EXIF, PDF, dan ekosistem plugin deklaratif (Form, Stempel, Ekstraktor OCR/QR, &amp; Konektor) tanpa perlu modifikasi APK.
+          </p>
+          <div class="hero-download-group">
+            <a id="dl-hero-arm64" class="btn-primary" href="https://github.com/glc-works/glc-capture-releases/releases/download/v0.5.0-beta/glc-capture-v0.5.0-beta-arm64-v8a-debug.apk">
+              <span data-i18n="hero_cta_primary">Unduh Gratis — APK Android (ARM64)</span>
+              <span id="hero-arm64-size" class="btn-meta">v0.5.0-beta · 14.22 MB</span>
+            </a>
+            <a class="btn-secondary" href="#download" data-i18n="hero_cta_secondary">Lihat Semua Pilihan</a>
+          </div>
+          <dl class="hero-specs">
+            <div class="spec-item">
+              <dt data-i18n="spec_offline_label">Software Gratis</dt>
+              <dd data-i18n="spec_offline_val">100% offline, tanpa login</dd>
+            </div>
+            <div class="spec-item">
+              <dt data-i18n="spec_privacy_label">Ekosistem Plugin</dt>
+              <dd data-i18n="spec_privacy_val">JSON non-APK · BYOR &amp; QR</dd>
+            </div>
+            <div class="spec-item">
+              <dt data-i18n="spec_size_label">Ukuran APK ARM64</dt>
+              <dd data-i18n="spec_size_val">14.22 MB · Android 8.0+</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Interactive Live Export Simulator -->
+        <aside class="instrument-panel" aria-label="Simulasi ekspor GLC Capture">
+          <div class="instrument-toolbar">
+            <span class="instrument-title" data-i18n="preview_label">Simulasi Ekspor Langsung</span>
+            <div class="mode-tabs" role="tablist" aria-label="Mode ekspor">
+              <button type="button" class="mode-tab" role="tab" data-mode="clean" data-i18n="mode_clean">Clean</button>
+              <button type="button" class="mode-tab active" role="tab" data-mode="stamped" data-i18n="mode_stamped">Stamped</button>
+              <button type="button" class="mode-tab" role="tab" data-mode="pdf" data-i18n="mode_pdf">PDF</button>
+              <button type="button" class="mode-tab" role="tab" data-mode="managed" data-i18n="mode_managed">Managed</button>
+            </div>
+          </div>
+          <div id="managed-strip" class="managed-strip">
+            <span>MANAGED · org_infra · org_infra_v1 · share restricted</span>
+            <span>EXP 2026-12-31</span>
+          </div>
+          <div class="preview-stage">
+            <img class="preview-photo" src="assets/sample-bridge.jpg" alt="Contoh foto inspeksi jembatan lapangan untuk pratinjau ekspor Clean dan Stamped">
+            <div id="stamp-panel" class="stamp-panel visible">
+              <div class="stamp-panel-head">GLC CAPTURE · FIELD INSPECTION</div>
+              <div>Site Name: Jembatan Citarum · Condition: minor_damage</div>
+              <div>Time: 2026-12-04 09:00 WIB · GPS: -6.914700, 107.609800 (±8 m)</div>
+            </div>
+            <div id="pdf-page-bar" class="pdf-page-bar">
+              <strong>Halaman 2 (PDF 1.4 Searchable Text Layer)</strong>
+              Form: site_name=Jembatan Citarum, condition=minor_damage · OCR (id): "BAUT EKSPANSI PERLU PENGECEKAN"
+            </div>
+          </div>
+          <div class="instrument-footer">
+            <div id="privacy-bar" class="privacy-bar"></div>
+            <pre id="preview-json" class="mini-json"></pre>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Pillars & Capabilities -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker" data-i18n="pillars_kicker">Kenapa GLC Capture</p>
+          <h2 data-i18n="pillars_title">Satu instrumen kamera untuk penggunaan pribadi maupun kerja lapangan.</h2>
+          <p data-i18n="pillars_sub">
+            Tidak memaksa login, tidak mengunggah foto diam-diam, dan memisahkan secara tegas antara foto personal dengan bukti kerja terkelola.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar">
+            <div class="pillar-num">01 / OFFLINE</div>
+            <h3 data-i18n="p1_title">Langsung Pakai, 100% Offline</h3>
+            <p data-i18n="p1_body">
+              Buka aplikasi di mode pesawat sekalipun. Kamera CameraX (flip, flash, tap-to-focus) menyimpan foto asli tanpa mengubah piksel, lengkap dengan sidik jari SHA-256.
+            </p>
+          </article>
+          <article class="pillar">
+            <div class="pillar-num">02 / LOCAL AI &amp; FORMS</div>
+            <h3 data-i18n="p2_title">OCR, QR &amp; Form di Perangkat</h3>
+            <p data-i18n="p2_body">
+              Ekstrak teks Bahasa Indonesia/Inggris via Tesseract lokal, pindai QR dengan ZXing, isi form dinamis FormSchema v1 (atau impor JSON), lalu cari semuanya di Library FTS4 offline.
+            </p>
+          </article>
+          <article class="pillar">
+            <div class="pillar-num">03 / PRIVACY &amp; POLICY</div>
+            <h3 data-i18n="p3_title">Privasi Transparan &amp; Mode Managed</h3>
+            <p data-i18n="p3_body">
+              Ekspor Clean selalu menghapus GPS EXIF dan metadata. Saat perlu kepatuhan organisasi, aktifkan sesi Managed Capture secara eksplisit tanpa mengubah setelan personal Anda.
+            </p>
+          </article>
+        </div>
+
+        <div class="feature-matrix">
+          <div class="feature-row">
+            <h4 data-i18n="f1_title">Lima Format Ekspor dalam Satu Ketukan</h4>
+            <p data-i18n="f1_body">Bagikan Clean JPEG, Stamped JPEG (panel bawah/atas/overlay), Original (dengan peringatan GPS), Scan-to-PDF 1.4 dengan teks OCR yang bisa dicari, atau paket IMG + JSON.</p>
+          </div>
+          <div class="feature-row">
+            <h4 data-i18n="f2_title">Import Foto Universal &amp; Jujur Sumber</h4>
+            <p data-i18n="f2_body">Terima foto JPEG/PNG/WebP dari galeri atau Share aplikasi lain (termasuk multi-foto). Foto impor selalu ditandai source=imported dan tidak bisa diklaim sebagai bukti Managed.</p>
+          </div>
+          <div class="feature-row">
+            <h4 data-i18n="f3_title">Check-in / Check-out Kunjungan Lokal</h4>
+            <p data-i18n="f3_body">Catat riwayat kunjungan lapangan beserta GPS dan tag QR secara offline. Status lokal selalu ditampilkan jujur (local_only) sampai diverifikasi server.</p>
+          </div>
+          <div class="feature-row">
+            <h4 data-i18n="f4_title">Outbox Idempoten &amp; Verification QR</h4>
+            <p data-i18n="f4_body">Antrekan draft ke CompanyBook, CommandHub, GLC Workspace, atau AI/MCP dengan Idempotency-Key. Pengiriman hanya terjadi atas konfirmasi eksplisit Anda dan menghasilkan Verify QR server.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Hub -->
+    <section id="download" class="section section-surface">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker" data-i18n="dl_kicker">Unduh GLC Capture</p>
+          <h2 data-i18n="dl_title">Pilih versi APK yang sesuai perangkat Anda</h2>
+          <p data-i18n="dl_sub">
+            Semua paket APK diterbitkan langsung dari GitHub Releases dengan checksum SHA-256 untuk verifikasi integritas.
+          </p>
+        </div>
+
+        <div class="download-layout">
+          <div class="apk-grid">
+            <a id="dl-card-arm64" class="apk-card recommended" href="https://github.com/glc-works/glc-capture-releases/releases/download/v0.5.0-beta/glc-capture-v0.5.0-beta-arm64-v8a-debug.apk">
+              <div>
+                <div class="apk-top">
+                  <span class="apk-badge" data-i18n="apk_arm64_badge">Disarankan</span>
+                  <span class="js-version-tag" style="font-family:var(--font-mono);font-size:0.74rem;opacity:0.78;">v0.5.0-beta</span>
+                </div>
+                <h3 class="apk-title" data-i18n="apk_arm64_title">Android ARM64 (arm64-v8a)</h3>
+                <p class="apk-desc" data-i18n="apk_arm64_desc">Untuk mayoritas HP Android modern 64-bit. Paling ringan &amp; hemat ruang.</p>
+              </div>
+              <div class="apk-foot">
+                <span class="apk-size js-size">14.22 MB</span>
+                <span class="apk-action" data-i18n="apk_dl_action">Unduh →</span>
+              </div>
+            </a>
+
+            <a id="dl-card-armv7" class="apk-card" href="https://github.com/glc-works/glc-capture-releases/releases/download/v0.5.0-beta/glc-capture-v0.5.0-beta-armeabi-v7a-debug.apk">
+              <div>
+                <div class="apk-top">
+                  <span class="apk-badge" data-i18n="apk_armv7_badge">32-bit</span>
+                </div>
+                <h3 class="apk-title" data-i18n="apk_armv7_title">Android ARMv7 (armeabi-v7a)</h3>
+                <p class="apk-desc" data-i18n="apk_armv7_desc">Untuk perangkat Android 32-bit lama.</p>
+              </div>
+              <div class="apk-foot">
+                <span class="apk-size js-size">12.30 MB</span>
+                <span class="apk-action" data-i18n="apk_dl_action">Unduh →</span>
+              </div>
+            </a>
+
+            <a id="dl-card-universal" class="apk-card" href="https://github.com/glc-works/glc-capture-releases/releases/download/v0.5.0-beta/glc-capture-v0.5.0-beta-universal-debug.apk">
+              <div>
+                <div class="apk-top">
+                  <span class="apk-badge" data-i18n="apk_uni_badge">Semua CPU</span>
+                </div>
+                <h3 class="apk-title" data-i18n="apk_uni_title">Android Universal APK</h3>
+                <p class="apk-desc" data-i18n="apk_uni_desc">Berisi semua pustaka ABI bila ragu arsitektur perangkat Anda.</p>
+              </div>
+              <div class="apk-foot">
+                <span class="apk-size js-size">34.81 MB</span>
+                <span class="apk-action" data-i18n="apk_dl_action">Unduh →</span>
+              </div>
+            </a>
+
+            <a id="dl-card-sha" class="apk-card" href="https://github.com/glc-works/glc-capture-releases/releases/download/v0.5.0-beta/SHA256SUMS.txt">
+              <div>
+                <div class="apk-top">
+                  <span class="apk-badge" data-i18n="apk_sha_badge">Integritas</span>
+                </div>
+                <h3 class="apk-title" data-i18n="apk_sha_title">Checksums (SHA256SUMS.txt)</h3>
+                <p class="apk-desc" data-i18n="apk_sha_desc">Cocokkan hash SHA-256 file APK setelah unduhan selesai.</p>
+              </div>
+              <div class="apk-foot">
+                <span class="apk-size js-size">SHA-256</span>
+                <span class="apk-action" data-i18n="apk_open_action">Buka →</span>
+              </div>
+            </a>
+          </div>
+
+          <aside class="release-sidebar">
+            <ul class="release-meta-list">
+              <li>
+                <span data-i18n="meta_version">Versi terbaru</span>
+                <strong class="js-version-tag">v0.5.0-beta</strong>
+              </li>
+              <li>
+                <span data-i18n="meta_package">Package ID</span>
+                <strong>com.glcworks.capture</strong>
+              </li>
+              <li>
+                <span data-i18n="meta_minsdk">Minimal OS</span>
+                <strong>Android 8.0 (API 26)</strong>
+              </li>
+              <li>
+                <span data-i18n="meta_signing">Tanda tangan</span>
+                <strong id="meta-signing-value" data-i18n="meta_signing_val">Debug pre-release (Beta)</strong>
+              </li>
+            </ul>
+
+            <div style="font-size:0.8rem;color:var(--ink-secondary);font-weight:600;" data-i18n="obtainium_label">Tautan GitHub Releases / Obtainium:</div>
+            <div class="copy-box">
+              <code id="repo-url">https://github.com/glc-works/glc-capture-releases</code>
+              <button type="button" class="copy-btn" data-copy-target="repo-url" data-i18n="copy_btn">Salin</button>
+            </div>
+
+            <div style="font-size:0.8rem;color:var(--ink-secondary);font-weight:600;margin-top:12px;" data-i18n="catalog_label">Katalog Plugin Starter (BYOR):</div>
+            <div class="copy-box">
+              <code id="catalog-url">https://glc-works.github.io/glc-capture-releases/plugins/catalog.json</code>
+              <button type="button" class="copy-btn" data-copy-target="catalog-url" data-i18n="copy_btn">Salin</button>
+            </div>
+
+            <div style="font-size:0.8rem;color:var(--ink-secondary);font-weight:600;margin-top:12px;" data-i18n="adb_label">Pasang via ADB (USB debugging):</div>
+            <div class="copy-box">
+              <code id="adb-command">adb install -r glc-capture-v0.5.0-beta-arm64-v8a-debug.apk</code>
+              <button type="button" class="copy-btn" data-copy-target="adb-command" data-i18n="copy_btn">Salin</button>
+            </div>
+
+            <div class="qa-notice" data-i18n="qa_notice">
+              Catatan Beta: GLC Capture gratis digunakan. APK pre-release saat ini bertanda tangan debug untuk uji pakai harian &amp; QA perangkat; hindari untuk bukti hukum sensitif sebelum rilis release-signed.
+            </div>
+          </aside>
+        </div>
+
+        <div class="platform-strip">
+          <div class="platform-card">
+            <div class="platform-card-head">
+              <h4>Android</h4>
+              <span class="status-tag ready" data-i18n="plat_android_status">APK Tersedia</span>
+            </div>
+            <p data-i18n="plat_android_desc">Kotlin + CameraX, ABI splits (ARM64 14.2 MB), Tesseract OCR offline, ZXing QR, PDF 1.4, Managed Mode, Outbox &amp; Plugin Manager.</p>
+          </div>
+          <div class="platform-card">
+            <div class="platform-card-head">
+              <h4>iOS / iPadOS</h4>
+              <span class="status-tag source" data-i18n="plat_ios_status">Build CI Hijau</span>
+            </div>
+            <p data-i18n="plat_ios_desc">Native SwiftUI + AVFoundation + Apple Vision OCR/QR + PDFKit (lulus xcodebuild iOS Simulator CI). TestFlight menyusul.</p>
+          </div>
+          <div class="platform-card">
+            <div class="platform-card-head">
+              <h4>HarmonyOS NEXT</h4>
+              <span class="status-tag source" data-i18n="plat_harmony_status">Stage-Model M1</span>
+            </div>
+            <p data-i18n="plat_harmony_desc">Native ArkTS/ArkUI API 12 + kontrak JSON lulus CI. Build .hap DevEco &amp; fallback OCR Bahasa Indonesia menyusul.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step Guide -->
+    <section id="guide" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker" data-i18n="guide_kicker">Mulai Cepat</p>
+          <h2 data-i18n="guide_title">Siap dipakai di HP dalam 3 langkah</h2>
+          <p data-i18n="guide_sub">Software gratis tanpa pendaftaran akun. Pasang dan langsung ambil foto atau tambah plugin sesuai kebutuhan.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-index">01</div>
+            <h3 data-i18n="s1_title">Unduh &amp; Pasang APK ARM64</h3>
+            <p data-i18n="s1_body">Ketuk tombol Unduh Gratis — APK Android (ARM64) di atas, buka file yang terunduh, lalu izinkan pemasangan aplikasi dari browser Anda.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-index">02</div>
+            <h3 data-i18n="s2_title">Tambah Plugin &amp; OCR Offline (Opsional)</h3>
+            <p data-i18n="s2_body">Pasang plugin alur kerja (struk Rex, inspeksi konstruksi, audit, atau katalog BYOR Anda) via menu Plugins, serta aktifkan paket bahasa OCR lokal di menu Models.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-index">03</div>
+            <h3 data-i18n="s3_title">Capture, Preview &amp; Bagikan</h3>
+            <p data-i18n="s3_body">Ambil foto, isi form otomatis lewat OCR/QR plugin, tinjau di Preview, lalu bagikan versi Clean, Stamped, PDF, IMG+JSON, atau antrekan ke Outbox.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plugin SDK & Contracts Inspector -->
+    <section id="contracts" class="section section-surface">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker" data-i18n="contracts_kicker">Plugin SDK &amp; Kontrak Terbuka</p>
+          <h2 data-i18n="contracts_title">Core kamera gratis, ekosistem plugin terbuka berbasis JSON</h2>
+          <p data-i18n="contracts_sub">
+            Siapa pun — tim operasional, pengembang, maupun organisasi — dapat membangun plugin deklaratif non-APK (FormSchema, preset Stempel, ekstraktor OCR/QR, dan konektor Outbox) tanpa perlu mengakses atau memodifikasi kode inti aplikasi.
+          </p>
+        </div>
+
+        <div class="contract-shell">
+          <div class="contract-tabs" role="tablist" aria-label="Plugin SDK & Kontrak JSON v1">
+            <button type="button" class="contract-tab active" role="tab" data-contract="plugin">capture-plugin-v1</button>
+            <button type="button" class="contract-tab" role="tab" data-contract="artifact">capture-artifact-v1</button>
+            <button type="button" class="contract-tab" role="tab" data-contract="ocr">ocr-result-v1</button>
+            <button type="button" class="contract-tab" role="tab" data-contract="policy">capture-policy-v1</button>
+            <button type="button" class="contract-tab" role="tab" data-contract="submission">capture-submission-v1</button>
+          </div>
+          <pre id="contract-code" class="contract-code"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker" data-i18n="faq_kicker">Pertanyaan Umum</p>
+          <h2 data-i18n="faq_title">Hal yang sering ditanyakan</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary data-i18n="faq0_q">Apakah GLC Capture gratis? Apakah open source?</summary>
+            <p data-i18n="faq0_a">GLC Capture 100% gratis untuk diunduh dan dipakai (seperti Rex) tanpa login wajib dan tanpa iklan. Kode inti aplikasi bersifat closed-source milik GLC Works, sementara kontrak Plugin SDK v1 (JSON Schema, preset form/stempel, ekstraktor OCR/QR, dan konektor Outbox) dibuka agar siapa pun bisa membangun plugin di atasnya.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq1_q">Apakah saya wajib login atau punya akun GLC?</summary>
+            <p data-i18n="faq1_a">Tidak. Mode Personal bekerja 100% offline tanpa akun, tanpa server, dan tanpa internet. Konektor server di menu Outbox bersifat opsional dan hanya aktif bila Anda sendiri yang mengonfigurasi URL tujuan.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq2_q">Apa bedanya ekspor Clean, Stamped, dan Original?</summary>
+            <p data-i18n="faq2_a">Clean menghapus seluruh EXIF GPS, stempel visual, nilai form, dan teks OCR — cocok untuk berbagi secara privat. Stamped merender ringkasan form/waktu/GPS ke panel visual tanpa membawa EXIF GPS. Original membagikan file JPEG asli (aplikasi akan menampilkan peringatan privasi bila mengandung GPS).</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq3_q">Kenapa paket bahasa OCR tidak langsung dibundel di APK?</summary>
+            <p data-i18n="faq3_a">Agar ukuran APK tetap ringan (~14 MB) dan bebas izin jaringan diam-diam. Anda bisa mengimpor file .traineddata sendiri secara offline atau memilih opt-in unduh sekali dari menu Models.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq4_q">Apakah foto galeri yang diimpor bisa dipakai untuk bukti Managed Capture?</summary>
+            <p data-i18n="faq4_a">Tidak. Sesuai kontrak GLC Capture, foto impor selalu ditandai source=imported dan otomatis ditolak oleh validasi kebijakan Managed Capture agar integritas bukti lapangan tetap jujur.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq5_q">Apakah tersedia versi iOS dan HarmonyOS?</summary>
+            <p data-i18n="faq5_a">Build native iOS (SwiftUI + AVFoundation + Vision) dan HarmonyOS NEXT (ArkTS Stage-model) sudah berjalan dan lulus CI internal. Paket siap pasang publik (TestFlight IPA &amp; HarmonyOS HAP) menunggu tahap signing perangkat.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer_note">GLC Capture · Free Camera &amp; Plugin Ecosystem · GLC Works</span>
+      <div class="footer-links">
+        <a href="https://github.com/glc-works/glc-capture-releases/releases" data-i18n="footer_releases">Unduh Releases</a>
+        <a href="https://github.com/glc-works/glc-capture-releases/tree/main/contracts" data-i18n="footer_repo">Plugin SDK &amp; Kontrak</a>
+        <a href="plugins/catalog.json" data-i18n="footer_spec">Katalog Plugin JSON</a>
+        <a href="https://github.com/glc-works/glc-capture-releases/blob/main/docs/ANDROID_DEVICE_ACCEPTANCE.md" data-i18n="footer_qa">Checklist QA Android</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

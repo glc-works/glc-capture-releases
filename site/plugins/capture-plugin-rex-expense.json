@@ -1,0 +1,72 @@
+{
+  "schema": "glc.capture.plugin.v1",
+  "plugin_id": "glc.plugin.rex-expense",
+  "version": "1.0.0",
+  "name": "Rex Receipt & Expense Capture",
+  "description": "Offline receipt capture pack with automatic Indonesian/English OCR extraction for total amount & invoice number, QR tax-invoice capture, and explicit draft connector for CompanyBook / Rex.",
+  "author": "GLC Works",
+  "category": "finance",
+  "capabilities": [
+    "form_schema",
+    "stamp_preset",
+    "connector_preset",
+    "qr_rules",
+    "ocr_extractors"
+  ],
+  "form_schema": {
+    "schema_id": "glc.plugin.rex-expense.form",
+    "version": 1,
+    "title": "Receipt / Expense Draft",
+    "fields": [
+      { "key": "merchant", "type": "text", "required": false, "overlay": true },
+      { "key": "invoice_no", "type": "text", "required": false, "overlay": true },
+      { "key": "total_amount", "type": "number", "required": false, "overlay": true },
+      { "key": "expense_category", "type": "choice", "required": false, "options": ["transport", "meals", "supplies", "lodging", "other"], "overlay": true },
+      { "key": "tax_qr", "type": "qr", "required": false, "overlay": false },
+      { "key": "notes", "type": "multiline", "required": false, "overlay": false }
+    ],
+    "overlay": {
+      "layout": "bottom_panel",
+      "fields": ["merchant", "invoice_no", "total_amount", "expense_category"]
+    }
+  },
+  "stamp_preset": {
+    "header_label": "GLC CAPTURE · REX EXPENSE",
+    "accent_hex": "#0F766E",
+    "show_gps": false,
+    "show_timestamp": true,
+    "show_plugin_badge": true
+  },
+  "connector_preset": {
+    "label": "CompanyBook / Rex Expense Draft",
+    "target_product": "companybook",
+    "endpoint_hint": "https://api.glc.works/capture",
+    "requires_bearer_token": true,
+    "consent_notice": "Stages an unposted expense draft only. Accounting entries are never auto-posted."
+  },
+  "qr_rules": [
+    {
+      "field_key": "tax_qr",
+      "prefix": "https://svc.efaktur.pajak.go.id/"
+    },
+    {
+      "field_key": "invoice_no",
+      "regex": "(?i)(?:INV|NO|FAKTUR)[:#\\s-]*([A-Z0-9-]{4,32})",
+      "group": 1
+    }
+  ],
+  "ocr_extractors": [
+    {
+      "field_key": "total_amount",
+      "label": "Total / Grand Total",
+      "regex": "(?i)(?:GRAND\\s*TOTAL|TOTAL|JUMLAH)[:\\s]*(?:RP\\.?\\s*|IDR\\s*)?([0-9][0-9.,]{2,18})",
+      "group": 1
+    },
+    {
+      "field_key": "invoice_no",
+      "label": "Invoice / Struk No",
+      "regex": "(?i)(?:INV(?:OICE)?|NO\\.?\\s*STRUK|NO\\.?\\s*NOTA|REF)[:#\\s-]*([A-Z0-9/-]{4,32})",
+      "group": 1
+    }
+  ]
+}

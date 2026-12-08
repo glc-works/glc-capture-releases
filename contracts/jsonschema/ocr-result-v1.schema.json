@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.glc.works/capture/ocr-result-v1.schema.json",
+  "title": "GLC Capture OCR Result v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["engine", "language", "text", "blocks"],
+  "properties": {
+    "engine": {"type": "string", "minLength": 1},
+    "language": {"type": "string", "minLength": 2},
+    "model_version": {"type": ["string", "null"]},
+    "text": {"type": "string"},
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text", "polygon"],
+        "properties": {
+          "text": {"type": "string"},
+          "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+          "polygon": {
+            "type": "array", "maxItems": 32,
+            "items": {
+              "type": "array", "prefixItems": [
+                {"type": "number", "minimum": 0, "maximum": 1},
+                {"type": "number", "minimum": 0, "maximum": 1}
+              ], "items": false, "minItems": 2, "maxItems": 2
+            }
+          }
+        }
+      }
+    }
+  }
+}

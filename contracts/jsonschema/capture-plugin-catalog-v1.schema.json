@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.glc.works/capture/capture-plugin-catalog-v1.schema.json",
+  "title": "GLC Capture Plugin Catalog v1 (BYOR)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "catalog_id", "name", "updated_at", "plugins"],
+  "properties": {
+    "schema": { "const": "glc.capture.plugin_catalog.v1" },
+    "catalog_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+([._-][a-z0-9]+)+$",
+      "maxLength": 120
+    },
+    "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "plugins": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "plugin_id",
+          "version",
+          "name",
+          "description",
+          "author",
+          "category",
+          "capabilities",
+          "manifest_url",
+          "sha256"
+        ],
+        "properties": {
+          "plugin_id": { "type": "string", "pattern": "^[a-z0-9]+([._-][a-z0-9]+)+$" },
+          "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$" },
+          "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "description": { "type": "string", "minLength": 1, "maxLength": 320 },
+          "author": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "category": {
+            "enum": ["inspection", "finance", "logistics", "attendance", "compliance", "custom"]
+          },
+          "capabilities": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "form_schema",
+                "stamp_preset",
+                "connector_preset",
+                "qr_rules",
+                "ocr_extractors"
+              ]
+            }
+          },
+          "manifest_url": {
+            "type": "string",
+            "pattern": "^https://[^\\s]+$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    }
+  }
+}

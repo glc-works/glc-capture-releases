@@ -1,0 +1,13 @@
+{
+  "policy_id": "org_example_inspection_v1",
+  "mode": "managed_capture",
+  "tenant_id": "org_example",
+  "revision": 1,
+  "expires_at": "2026-11-07T14:00:00Z",
+  "require_gps": true,
+  "maximum_accuracy_m": 20,
+  "maximum_location_age_ms": 60000,
+  "required_fields": ["site_name", "condition"],
+  "allowed_export_variants": ["stamped"],
+  "allow_external_share": false
+}

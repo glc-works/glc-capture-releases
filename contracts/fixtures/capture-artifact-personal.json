@@ -1,0 +1,14 @@
+{
+  "schema": "glc.capture.artifact.v1",
+  "artifact_id": "cap_example_0001",
+  "source": "native_capture",
+  "capture_mode": "personal",
+  "created_at_device": "2026-11-06T13:00:00Z",
+  "original": {"mime": "image/jpeg", "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "pixel_modified": false},
+  "rendered": {"mime": "image/jpeg", "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "variant": "stamped"},
+  "location": {"lat": -6.8, "lon": 107.1, "accuracy_m": 8, "sample_age_ms": 1300, "source": "gps"},
+  "form": {"schema_id": "glc.field.inspection", "schema_version": 1, "values": {"site_name": "Bridge A", "condition": "minor_damage", "notes": "Cracks"}},
+  "ocr": {"status": "completed", "engine": "apple-vision", "language": "id", "text": "Pekerjaan jembatan", "result_ref": "ocr-result-id.json"},
+  "provenance": {"integrity": "hash_only", "server_verified": false},
+  "organization": null
+}

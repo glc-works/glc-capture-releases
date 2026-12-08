@@ -1,0 +1,12 @@
+{
+  "schema_id": "glc.field.inspection",
+  "version": 1,
+  "title": "Field Inspection",
+  "fields": [
+    {"key": "site_name", "type": "text", "required": true, "overlay": true},
+    {"key": "condition", "type": "choice", "required": true, "options": ["good", "minor_damage", "critical"], "overlay": true},
+    {"key": "notes", "type": "multiline", "required": false, "overlay": true}
+  ],
+  "autofill": {"captured_at": "device_clock", "location": "device_gps"},
+  "overlay": {"layout": "bottom_panel", "fields": ["site_name", "condition", "notes"]}
+}
