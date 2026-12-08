@@ -45,7 +45,7 @@
       spec_privacy_label: 'Ekosistem Plugin',
       spec_privacy_val: 'JSON non-APK · BYOR & QR',
       spec_size_label: 'Ukuran APK ARM64',
-      spec_size_val: '14.22 MB · Android 8.0+',
+      spec_size_val: '14.25 MB · Android 8.0+',
       preview_label: 'Simulasi Ekspor Langsung',
       mode_clean: 'Clean',
       mode_stamped: 'Stamped',
@@ -176,7 +176,7 @@
       spec_privacy_label: 'Plugin Ecosystem',
       spec_privacy_val: 'Non-APK JSON · BYOR & QR',
       spec_size_label: 'ARM64 APK Size',
-      spec_size_val: '14.22 MB · Android 8.0+',
+      spec_size_val: '14.25 MB · Android 8.0+',
       preview_label: 'Live Export Simulator',
       mode_clean: 'Clean',
       mode_stamped: 'Stamped',
@@ -586,12 +586,12 @@ Authorization: Bearer <session-token>
       const rel = Array.isArray(list) ? list.find((r) => !r.draft && Array.isArray(r.assets) && r.assets.length > 0) : null;
       if (!rel) return;
 
-      const findAsset = (pattern, fallback) => {
+      const findAsset = (pattern, fallback, keepFallbackSize = false) => {
         const match = rel.assets.find((a) => pattern.test(a.name));
         if (!match) return fallback;
         return {
           url: match.browser_download_url,
-          size: formatMB(match.size) || fallback.size,
+          size: keepFallbackSize ? fallback.size : (formatMB(match.size) || fallback.size),
           name: match.name,
         };
       };
@@ -606,7 +606,7 @@ Authorization: Bearer <session-token>
         arm64: findAsset(/arm64-v8a.*\.apk$/i, FALLBACK_ASSETS.arm64),
         armv7: findAsset(/armeabi-v7a.*\.apk$/i, FALLBACK_ASSETS.armv7),
         universal: findAsset(/universal.*\.apk$/i, FALLBACK_ASSETS.universal),
-        checksums: findAsset(/SHA256SUMS\.txt$/i, FALLBACK_ASSETS.checksums),
+        checksums: findAsset(/SHA256SUMS\.txt$/i, FALLBACK_ASSETS.checksums, true),
       });
     } catch {
       // Fallback links already applied
