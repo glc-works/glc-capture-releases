@@ -1,12 +1,12 @@
 (() => {
   const REPO = 'glc-works/glc-capture-releases';
   const RELEASES_URL = `https://github.com/${REPO}/releases`;
-  const FALLBACK_TAG = 'v0.6.0-beta';
+  const FALLBACK_TAG = 'v0.7.0-beta';
   const PLUGIN_CATALOG_DEEPLINK = 'glccapture://plugin?catalog=https://glc-works.github.io/glc-capture-releases/plugins/catalog.json';
   const FALLBACK_ASSETS = {
     arm64: {
       url: `${RELEASES_URL}/download/${FALLBACK_TAG}/glc-capture-${FALLBACK_TAG}-arm64-v8a-debug.apk`,
-      size: '14.25 MB',
+      size: '14.27 MB',
       name: `glc-capture-${FALLBACK_TAG}-arm64-v8a-debug.apk`,
     },
     armv7: {
@@ -45,7 +45,7 @@
       spec_privacy_label: 'Ekosistem Plugin',
       spec_privacy_val: 'JSON non-APK · BYOR & QR',
       spec_size_label: 'Ukuran APK ARM64',
-      spec_size_val: '14.25 MB · Android 8.0+',
+      spec_size_val: '14.27 MB · Android 8.0+',
       preview_label: 'Simulasi Ekspor Langsung',
       mode_clean: 'Clean',
       mode_stamped: 'Stamped',
@@ -176,7 +176,7 @@
       spec_privacy_label: 'Plugin Ecosystem',
       spec_privacy_val: 'Non-APK JSON · BYOR & QR',
       spec_size_label: 'ARM64 APK Size',
-      spec_size_val: '14.25 MB · Android 8.0+',
+      spec_size_val: '14.27 MB · Android 8.0+',
       preview_label: 'Live Export Simulator',
       mode_clean: 'Clean',
       mode_stamped: 'Stamped',
