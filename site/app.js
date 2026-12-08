@@ -2,6 +2,7 @@
   const REPO = 'glc-works/glc-capture-releases';
   const RELEASES_URL = `https://github.com/${REPO}/releases`;
   const FALLBACK_TAG = 'v0.6.0-beta';
+  const PLUGIN_CATALOG_DEEPLINK = 'glccapture://plugin?catalog=https://glc-works.github.io/glc-capture-releases/plugins/catalog.json';
   const FALLBACK_ASSETS = {
     arm64: {
       url: `${RELEASES_URL}/download/${FALLBACK_TAG}/glc-capture-${FALLBACK_TAG}-arm64-v8a-debug.apk`,
@@ -44,7 +45,7 @@
       spec_privacy_label: 'Ekosistem Plugin',
       spec_privacy_val: 'JSON non-APK · BYOR & QR',
       spec_size_label: 'Ukuran APK ARM64',
-      spec_size_val: '14.25 MB · Android 8.0+',
+      spec_size_val: '14.22 MB · Android 8.0+',
       preview_label: 'Simulasi Ekspor Langsung',
       mode_clean: 'Clean',
       mode_stamped: 'Stamped',
@@ -101,6 +102,10 @@
       obtainium_label: 'Tautan GitHub Releases / Obtainium:',
       catalog_label: 'Katalog Plugin Starter (BYOR):',
       adb_label: 'Pasang via ADB (USB debugging):',
+      qr_title: 'Pindai QR di HP',
+      qr_desc_arm64: 'Arahkan kamera HP untuk langsung mengunduh APK ARM64 terbaru.',
+      qr_desc_universal: 'Arahkan kamera HP untuk mengunduh APK Universal (semua CPU).',
+      qr_desc_plugin: 'Pindai di HP yang sudah terpasang GLC Capture untuk membuka Katalog Plugin Starter.',
       copy_btn: 'Salin',
       copied_btn: 'Tersalin!',
       qa_notice:
@@ -171,7 +176,7 @@
       spec_privacy_label: 'Plugin Ecosystem',
       spec_privacy_val: 'Non-APK JSON · BYOR & QR',
       spec_size_label: 'ARM64 APK Size',
-      spec_size_val: '14.25 MB · Android 8.0+',
+      spec_size_val: '14.22 MB · Android 8.0+',
       preview_label: 'Live Export Simulator',
       mode_clean: 'Clean',
       mode_stamped: 'Stamped',
@@ -228,6 +233,10 @@
       obtainium_label: 'GitHub Releases / Obtainium URL:',
       catalog_label: 'Starter Plugin Catalog (BYOR):',
       adb_label: 'Install via ADB (USB debugging):',
+      qr_title: 'Scan on Phone',
+      qr_desc_arm64: 'Point your phone camera here to download the latest ARM64 APK directly.',
+      qr_desc_universal: 'Point your phone camera here to download the Universal APK (all ABIs).',
+      qr_desc_plugin: 'Scan on a phone with GLC Capture installed to open the Starter Plugin Catalog.',
       copy_btn: 'Copy',
       copied_btn: 'Copied!',
       qa_notice:
@@ -452,6 +461,39 @@ Authorization: Bearer <session-token>
 
   let currentLang = 'id';
   let activeReleaseTag = FALLBACK_TAG;
+  let activeAssets = FALLBACK_ASSETS;
+  let activeQrTarget = 'arm64';
+
+  function renderDownloadQr(target = activeQrTarget) {
+    activeQrTarget = target;
+    document.querySelectorAll('.qr-tab').forEach((btn) => {
+      const active = btn.dataset.qrTarget === target;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    const qrContainer = document.getElementById('download-qr');
+    const descEl = document.getElementById('qr-desc');
+    const captionEl = document.getElementById('qr-caption');
+    if (!qrContainer || !window.GlcQr) return;
+
+    const dict = COPY[currentLang];
+    let payload = activeAssets.arm64.url;
+    let descText = dict.qr_desc_arm64;
+    let captionText = `${activeReleaseTag} · arm64-v8a · ${activeAssets.arm64.size}`;
+    if (target === 'universal') {
+      payload = activeAssets.universal.url;
+      descText = dict.qr_desc_universal;
+      captionText = `${activeReleaseTag} · universal · ${activeAssets.universal.size}`;
+    } else if (target === 'plugin') {
+      payload = PLUGIN_CATALOG_DEEPLINK;
+      descText = dict.qr_desc_plugin;
+      captionText = 'glccapture://plugin?catalog=…/catalog.json';
+    }
+
+    qrContainer.innerHTML = window.GlcQr.toSvg(payload, { fg: '#111D2A', bg: '#FFFFFF', quiet: 3 });
+    if (descEl) descEl.textContent = descText;
+    if (captionEl) captionEl.textContent = captionText;
+  }
 
   function setLanguage(lang) {
     currentLang = COPY[lang] ? lang : 'id';
@@ -464,6 +506,7 @@ Authorization: Bearer <session-token>
     document.querySelectorAll('.lang-btn').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.lang === currentLang);
     });
+    renderDownloadQr(activeQrTarget);
   }
 
   function setPreviewMode(mode) {
@@ -505,6 +548,7 @@ Authorization: Bearer <session-token>
 
   function applyReleaseLinks(tag, assets) {
     activeReleaseTag = tag;
+    activeAssets = assets;
     document.querySelectorAll('.js-version-tag').forEach((el) => {
       el.textContent = tag;
     });
@@ -526,6 +570,8 @@ Authorization: Bearer <session-token>
 
     const adbCmd = document.getElementById('adb-command');
     if (adbCmd) adbCmd.textContent = `adb install -r ${assets.arm64.name}`;
+
+    renderDownloadQr(activeQrTarget);
   }
 
   async function hydrateLatestRelease() {
@@ -595,6 +641,9 @@ Authorization: Bearer <session-token>
     });
     document.querySelectorAll('.contract-tab').forEach((btn) => {
       btn.addEventListener('click', () => setContractTab(btn.dataset.contract));
+    });
+    document.querySelectorAll('.qr-tab').forEach((btn) => {
+      btn.addEventListener('click', () => renderDownloadQr(btn.dataset.qrTarget));
     });
     wireCopyButtons();
     setLanguage('id');

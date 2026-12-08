@@ -20,7 +20,7 @@
       <a class="brand" href="#top" aria-label="GLC Capture Home">
         <img class="brand-mark" src="favicon.svg" alt="" width="32" height="32">
         <span>GLC Capture</span>
-        <span class="brand-ver js-version-tag">v0.6.0-beta</span>
+        <span class="brand-ver js-version-tag">v0.5.0-beta</span>
       </a>
       <nav class="nav-links" aria-label="Navigasi utama">
         <a href="#features" data-i18n="nav_features">Fitur</a>
@@ -235,6 +235,24 @@
           </div>
 
           <aside class="release-sidebar">
+            <div class="qr-card" aria-label="Pindai QR untuk unduh di HP">
+              <div class="qr-card-head">
+                <span class="qr-card-title" data-i18n="qr_title">Pindai QR di HP</span>
+                <div class="qr-tabs" role="tablist" aria-label="Pilih target QR">
+                  <button type="button" class="qr-tab active" role="tab" data-qr-target="arm64" aria-selected="true">ARM64</button>
+                  <button type="button" class="qr-tab" role="tab" data-qr-target="universal" aria-selected="false">Universal</button>
+                  <button type="button" class="qr-tab" role="tab" data-qr-target="plugin" aria-selected="false">Plugin</button>
+                </div>
+              </div>
+              <div class="qr-body">
+                <div id="download-qr" class="qr-frame" aria-live="polite"></div>
+                <div class="qr-meta">
+                  <p id="qr-desc" class="qr-desc" data-i18n="qr_desc_arm64">Arahkan kamera HP untuk langsung mengunduh APK ARM64 terbaru.</p>
+                  <code id="qr-caption" class="qr-caption">v0.6.0-beta · arm64-v8a · 14.25 MB</code>
+                </div>
+              </div>
+            </div>
+
             <ul class="release-meta-list">
               <li>
                 <span data-i18n="meta_version">Versi terbaru</span>
@@ -407,6 +425,7 @@
     </div>
   </footer>
 
+  <script src="qr.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
