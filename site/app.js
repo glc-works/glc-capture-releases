@@ -1,22 +1,22 @@
 (() => {
   const REPO = 'glc-works/glc-capture-releases';
   const RELEASES_URL = `https://github.com/${REPO}/releases`;
-  const FALLBACK_TAG = 'v0.14.0-beta';
+  const FALLBACK_TAG = 'v0.14.1-beta';
   const PLUGIN_CATALOG_DEEPLINK = 'glccapture://plugin?catalog=https://glc-works.github.io/glc-capture-releases/plugins/catalog.json';
   const FALLBACK_ASSETS = {
     arm64: {
       url: `${RELEASES_URL}/download/${FALLBACK_TAG}/glc-capture-${FALLBACK_TAG}-arm64-v8a-release.apk`,
-      size: '17.79 MB',
+      size: '17.80 MB',
       name: `glc-capture-${FALLBACK_TAG}-arm64-v8a-release.apk`,
     },
     armv7: {
       url: `${RELEASES_URL}/download/${FALLBACK_TAG}/glc-capture-${FALLBACK_TAG}-armeabi-v7a-release.apk`,
-      size: '15.87 MB',
+      size: '15.88 MB',
       name: `glc-capture-${FALLBACK_TAG}-armeabi-v7a-release.apk`,
     },
     universal: {
       url: `${RELEASES_URL}/download/${FALLBACK_TAG}/glc-capture-${FALLBACK_TAG}-universal-release.apk`,
-      size: '38.42 MB',
+      size: '38.43 MB',
       name: `glc-capture-${FALLBACK_TAG}-universal-release.apk`,
     },
     checksums: {
@@ -45,7 +45,7 @@
       spec_privacy_label: 'Ekosistem Plugin',
       spec_privacy_val: 'JSON non-APK · BYOR & QR',
       spec_size_label: 'Ukuran APK ARM64',
-      spec_size_val: '17.79 MB · Android 8.0+',
+      spec_size_val: '17.80 MB · Android 8.0+',
       preview_label: 'Simulasi Ekspor Langsung',
       mode_clean: 'Clean',
       mode_stamped: 'Stamped',
@@ -63,7 +63,7 @@
         'Isi checklist inspeksi, multi-pilihan, tanda tangan jari, dan multi-foto dalam 1 Field Record. Gunakan 1-tap OCR/QR Auto-Fill atau rancang form baru langsung lewat No-Code Builder.',
       p3_title: 'Privasi Transparan & Mode Managed',
       p3_body:
-        'Original selalu utuh ber-SHA-256, ekspor Clean menghapus GPS EXIF, Auto-Address mati secara default, dan sesi Managed Policy hanya aktif dengan izin eksplisit pengguna.',
+        'Original selalu utuh ber-SHA-256, ekspor Clean menghapus GPS EXIF, area kota otomatis tampil offline saat GPS aktif, dan sesi Managed Policy hanya aktif dengan izin eksplisit pengguna.',
       f1_title: 'Viewfinder Pro & 7 Template Watermark',
       f1_body:
         'Grid 3×3, timer 3s/10s, rasio 4:3/16:9/1:1/Full, kontrol EV/zoom, kompas kardinal offline, logo kustom, serta Auto-Save salinan berstempel ke Galeri HP.',
@@ -117,7 +117,7 @@
       qa_notice:
         'Catatan Rilis: GLC Capture gratis digunakan dan seluruh APK publik di atas telah bertanda tangan release (RSA-4096). Pembaruan aplikasi berikutnya dapat langsung dicek dari Settings → Software Update.',
       plat_android_status: 'APK Tersedia',
-      plat_android_desc: 'Kotlin + CameraX (Foto & Video Watermark tanpa FFmpeg), ARM64 17.79 MB, Form Studio & No-Code Builder, Tesseract OCR, ZXing QR, PDF Berita Acara & Report A4.',
+      plat_android_desc: 'Kotlin + CameraX (Foto & Video Watermark tanpa FFmpeg), ARM64 17.80 MB, Form Studio & No-Code Builder, Tesseract OCR, ZXing QR, PDF Berita Acara & Report A4.',
       plat_ios_status: 'Build CI Hijau',
       plat_ios_desc: 'Native SwiftUI + AVFoundation + Apple Vision OCR/QR + PDFKit (lulus xcodebuild iOS Simulator CI). TestFlight menyusul.',
       plat_harmony_status: 'Stage-Model M1',
@@ -182,7 +182,7 @@
       spec_privacy_label: 'Plugin Ecosystem',
       spec_privacy_val: 'Non-APK JSON · BYOR & QR',
       spec_size_label: 'ARM64 APK Size',
-      spec_size_val: '17.79 MB · Android 8.0+',
+      spec_size_val: '17.80 MB · Android 8.0+',
       preview_label: 'Live Export Simulator',
       mode_clean: 'Clean',
       mode_stamped: 'Stamped',
@@ -200,7 +200,7 @@
         'Complete checklists, multi-choice fields, finger signatures, and multi-photo Field Records. Run 1-tap OCR/QR Auto-Fill or build custom JSON form templates in-app with the No-Code Builder.',
       p3_title: 'Transparent Privacy & Managed Mode',
       p3_body:
-        'Originals remain pixel-untouched with SHA-256 hashes, Clean exports strip GPS EXIF, Auto-Address stays OFF by default, and Managed Policies activate only with explicit consent.',
+        'Originals remain pixel-untouched with SHA-256 hashes, Clean exports strip GPS EXIF, offline city labels appear automatically when GPS is active, and Managed Policies activate only with explicit consent.',
       f1_title: 'Pro Viewfinder & 7 Live Watermark Templates',
       f1_body:
         'Includes 3×3 grid, 3s/10s timer, 4:3/16:9/1:1/Full aspect ratios, EV & zoom sliders, offline cardinal compass, custom brand logo, and optional Auto-Save to Device Gallery.',
@@ -254,7 +254,7 @@
       qa_notice:
         'Release Notice: GLC Capture is free software and all public APKs above are release-signed (RSA-4096). Future updates can be checked directly from Settings → Software Update.',
       plat_android_status: 'APK Ready',
-      plat_android_desc: 'Kotlin + CameraX (Photo & Video Watermark without FFmpeg), ARM64 17.79 MB, Form Studio & No-Code Builder, offline Tesseract OCR, ZXing QR, Field Record & A4 PDFs.',
+      plat_android_desc: 'Kotlin + CameraX (Photo & Video Watermark without FFmpeg), ARM64 17.80 MB, Form Studio & No-Code Builder, offline Tesseract OCR, ZXing QR, Field Record & A4 PDFs.',
       plat_ios_status: 'CI Build Green',
       plat_ios_desc: 'Native SwiftUI + AVFoundation + Apple Vision OCR/QR + PDFKit (passing macOS iOS Simulator CI). TestFlight next.',
       plat_harmony_status: 'Stage-Model M1',
