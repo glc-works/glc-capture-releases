@@ -47,7 +47,7 @@
           <p class="eyebrow" data-i18n="eyebrow">Gratis · Offline-First · Ekosistem Plugin Terbuka</p>
           <h1 data-i18n="hero_title">Kamera lapangan gratis dengan ekosistem plugin modular.</h1>
           <p class="hero-lead" data-i18n="hero_lead">
-            GLC Capture adalah aplikasi kamera native gratis yang langsung siap pakai tanpa akun dan tanpa internet. Foto asli tetap utuh ber-SHA-256, dilengkapi GPS opsional, OCR &amp; QR lokal, ekspor Clean bebas EXIF, PDF, dan ekosistem plugin deklaratif (Form, Stempel, Ekstraktor OCR/QR, &amp; Konektor) tanpa perlu modifikasi APK.
+            GLC Capture adalah kamera lapangan native gratis (tanpa login &amp; 100% offline) dengan stempel waktu presisi di foto maupun <strong>video MP4 real-time</strong>, <strong>Form Studio &amp; No-Code Builder</strong> (OCR/QR Auto-Fill, tanda tangan digital, PDF Berita Acara), serta ekosistem plugin JSON tanpa modifikasi APK.
           </p>
           <div class="hero-download-group">
             <a id="dl-hero-arm64" class="btn-primary" href="https://github.com/glc-works/glc-capture-releases/releases/download/v0.14.0-beta/glc-capture-v0.14.0-beta-arm64-v8a-release.apk">
@@ -67,7 +67,7 @@
             </div>
             <div class="spec-item">
               <dt data-i18n="spec_size_label">Ukuran APK ARM64</dt>
-              <dd data-i18n="spec_size_val">17.66 MB · Android 8.0+</dd>
+              <dd id="hero-spec-size" data-i18n="spec_size_val">17.79 MB · Android 8.0+</dd>
             </div>
           </dl>
         </div>
@@ -90,13 +90,13 @@
           <div class="preview-stage">
             <img class="preview-photo" src="assets/sample-bridge.jpg" alt="Contoh foto inspeksi jembatan lapangan untuk pratinjau ekspor Clean dan Stamped">
             <div id="stamp-panel" class="stamp-panel visible">
-              <div class="stamp-panel-head">GLC CAPTURE · FIELD INSPECTION</div>
-              <div>Site Name: Jembatan Citarum · Condition: minor_damage</div>
-              <div>Time: 2026-12-04 09:00 WIB · GPS: -6.914700, 107.609800 (±8 m)</div>
+              <div class="stamp-panel-head">GLC CAPTURE · BERITA ACARA INSPEKSI</div>
+              <div>Site: Jembatan Citarum · Checklist: PASS · Signed</div>
+              <div>2026-12-10 09:00:15 WIB · -6.91470, 107.60980 · NE 45°</div>
             </div>
             <div id="pdf-page-bar" class="pdf-page-bar">
-              <strong>Halaman 2 (PDF 1.4 Searchable Text Layer)</strong>
-              Form: site_name=Jembatan Citarum, condition=minor_damage · OCR (id): "BAUT EKSPANSI PERLU PENGECEKAN"
+              <strong>Halaman 2 (PDF 1.4 Berita Acara &amp; Searchable Text)</strong>
+              Form: site_name=Jembatan Citarum, check_ppe=PASS · Tanda Tangan Terlampir · OCR (id): "BAUT EKSPANSI"
             </div>
           </div>
           <div class="instrument-footer">
@@ -112,52 +112,60 @@
       <div class="container">
         <div class="section-header">
           <p class="section-kicker" data-i18n="pillars_kicker">Kenapa GLC Capture</p>
-          <h2 data-i18n="pillars_title">Satu instrumen kamera untuk penggunaan pribadi maupun kerja lapangan.</h2>
+          <h2 data-i18n="pillars_title">Kamera timestamp lengkap, Form Studio pintar, &amp; video watermark dalam satu aplikasi.</h2>
           <p data-i18n="pillars_sub">
-            Tidak memaksa login, tidak mengunggah foto diam-diam, dan memisahkan secara tegas antara foto personal dengan bukti kerja terkelola.
+            Tidak memaksa login, tanpa iklan, tetap 100% offline, dan dilengkapi Form Studio + No-Code Builder + video MP4 watermark tanpa bloat FFmpeg.
           </p>
         </div>
 
         <div class="pillars-grid">
           <article class="pillar">
-            <div class="pillar-num">01 / OFFLINE</div>
-            <h3 data-i18n="p1_title">Langsung Pakai, 100% Offline</h3>
+            <div class="pillar-num">01 / TIMESTAMP &amp; VIDEO</div>
+            <h3 data-i18n="p1_title">Timestamp Foto &amp; Video MP4 Real-Time</h3>
             <p data-i18n="p1_body">
-              Buka aplikasi di mode pesawat sekalipun. Kamera CameraX (flip, flash, tap-to-focus) menyimpan foto asli tanpa mengubah piksel, lengkap dengan sidik jari SHA-256.
+              Pilih 7 template stempel, atur 4 posisi sudut, ukuran font, opasitas, kompas offline, format 12/24 jam, serta rekam video MP4 ber-watermark langsung di GPU CameraX tanpa FFmpeg.
             </p>
           </article>
           <article class="pillar">
-            <div class="pillar-num">02 / LOCAL AI &amp; FORMS</div>
-            <h3 data-i18n="p2_title">OCR, QR &amp; Form di Perangkat</h3>
+            <div class="pillar-num">02 / FORM STUDIO</div>
+            <h3 data-i18n="p2_title">Form Studio, Auto-Fill &amp; Tanda Tangan</h3>
             <p data-i18n="p2_body">
-              Ekstrak teks Bahasa Indonesia/Inggris via Tesseract lokal, pindai QR dengan ZXing, isi form dinamis FormSchema v1 (atau impor JSON), lalu cari semuanya di Library FTS4 offline.
+              Isi checklist inspeksi, multi-pilihan, tanda tangan jari, dan multi-foto dalam 1 Field Record. Gunakan 1-tap OCR/QR Auto-Fill atau rancang form baru langsung lewat No-Code Builder.
             </p>
           </article>
           <article class="pillar">
             <div class="pillar-num">03 / PRIVACY &amp; POLICY</div>
             <h3 data-i18n="p3_title">Privasi Transparan &amp; Mode Managed</h3>
             <p data-i18n="p3_body">
-              Ekspor Clean selalu menghapus GPS EXIF dan metadata. Saat perlu kepatuhan organisasi, aktifkan sesi Managed Capture secara eksplisit tanpa mengubah setelan personal Anda.
+              Original selalu utuh ber-SHA-256, ekspor Clean menghapus GPS EXIF, Auto-Address mati secara default, dan sesi Managed Policy hanya aktif dengan izin eksplisit pengguna.
             </p>
           </article>
         </div>
 
         <div class="feature-matrix">
           <div class="feature-row">
-            <h4 data-i18n="f1_title">Lima Format Ekspor dalam Satu Ketukan</h4>
-            <p data-i18n="f1_body">Bagikan Clean JPEG, Stamped JPEG (panel bawah/atas/overlay), Original (dengan peringatan GPS), Scan-to-PDF 1.4 dengan teks OCR yang bisa dicari, atau paket IMG + JSON.</p>
+            <h4 data-i18n="f1_title">Viewfinder Pro &amp; 7 Template Watermark</h4>
+            <p data-i18n="f1_body">Grid 3×3, timer 3s/10s, rasio 4:3/16:9/1:1/Full, kontrol EV/zoom, kompas kardinal offline, logo kustom, serta Auto-Save salinan berstempel ke Galeri HP.</p>
           </div>
           <div class="feature-row">
-            <h4 data-i18n="f2_title">Import Foto Universal &amp; Jujur Sumber</h4>
-            <p data-i18n="f2_body">Terima foto JPEG/PNG/WebP dari galeri atau Share aplikasi lain (termasuk multi-foto). Foto impor selalu ditandai source=imported dan tidak bisa diklaim sebagai bukti Managed.</p>
+            <h4 data-i18n="f2_title">Form Studio, OCR/QR Auto-Fill &amp; No-Code Builder</h4>
+            <p data-i18n="f2_body">Pilih siklus Auto-Clear per foto atau Sticky Batch. Ekstrak nominal struk, tanggal, jam, atau QR aset otomatis lalu tanda tangani di kanvas jari atau buat template baru berformat JSON.</p>
           </div>
           <div class="feature-row">
-            <h4 data-i18n="f3_title">Check-in / Check-out Kunjungan Lokal</h4>
-            <p data-i18n="f3_body">Catat riwayat kunjungan lapangan beserta GPS dan tag QR secara offline. Status lokal selalu ditampilkan jujur (local_only) sampai diverifikasi server.</p>
+            <h4 data-i18n="f3_title">Video Watermark MP4 (Tanpa FFmpeg)</h4>
+            <p data-i18n="f3_body">Mode VIDEO membakar stempel jam, GPS, kompas, &amp; catatan proyek langsung lewat CameraX OverlayEffect dengan tambahan ukuran APK hanya +33 KB, lengkap dengan pemutar Video offline.</p>
           </div>
           <div class="feature-row">
-            <h4 data-i18n="f4_title">Outbox Idempoten &amp; Verification QR</h4>
-            <p data-i18n="f4_body">Antrekan draft ke CompanyBook, CommandHub, GLC Workspace, atau AI/MCP dengan Idempotency-Key. Pengiriman hanya terjadi atas konfirmasi eksplisit Anda dan menghasilkan Verify QR server.</p>
+            <h4 data-i18n="f4_title">Berita Acara PDF, A4 Report, Excel CSV &amp; ZIP</h4>
+            <p data-i18n="f4_body">Ekspor dokumen Berita Acara PDF lengkap dengan checklist, multi-foto bukti &amp; tanda tangan, atau pilih batch foto di Galeri ke Work Report A4 (1/2/4 foto/hal), CSV, dan ZIP.</p>
+          </div>
+          <div class="feature-row">
+            <h4 data-i18n="f5_title">Manajemen Proyek, Check-in &amp; Pencarian FTS4</h4>
+            <p data-i18n="f5_body">Kelompokkan hasil tangkapan ke folder Proyek terpisah, catat Check-in/Check-out kunjungan lokal beserta QR, dan cari teks OCR atau isi form secara instan di perangkat.</p>
+          </div>
+          <div class="feature-row">
+            <h4 data-i18n="f6_title">Ekosistem Plugin JSON &amp; Outbox Idempoten</h4>
+            <p data-i18n="f6_body">Tambahkan workflow baru (Rex, Konstruksi QA, Audit, atau katalog BYOR) tanpa update APK, lalu kirim draft secara aman ke CompanyBook / CommandHub dengan Verification QR.</p>
           </div>
         </div>
       </div>
@@ -291,7 +299,7 @@
             </div>
 
             <div class="qa-notice" data-i18n="qa_notice">
-              Catatan Beta: GLC Capture gratis digunakan. APK pre-release saat ini bertanda tangan debug untuk uji pakai harian &amp; QA perangkat; hindari untuk bukti hukum sensitif sebelum rilis release-signed.
+              Catatan Rilis: GLC Capture gratis digunakan dan seluruh APK publik di atas telah bertanda tangan release (RSA-4096). Pembaruan aplikasi berikutnya dapat langsung dicek dari Settings → Software Update.
             </div>
           </aside>
         </div>
@@ -302,7 +310,7 @@
               <h4>Android</h4>
               <span class="status-tag ready" data-i18n="plat_android_status">APK Tersedia</span>
             </div>
-            <p data-i18n="plat_android_desc">Kotlin + CameraX, ABI splits (ARM64 14.2 MB), Tesseract OCR offline, ZXing QR, PDF 1.4, Managed Mode, Outbox &amp; Plugin Manager.</p>
+            <p data-i18n="plat_android_desc">Kotlin + CameraX (Foto &amp; Video Watermark tanpa FFmpeg), ARM64 17.79 MB, Form Studio &amp; No-Code Builder, Tesseract OCR, ZXing QR, PDF Berita Acara &amp; Report A4.</p>
           </div>
           <div class="platform-card">
             <div class="platform-card-head">
@@ -344,8 +352,8 @@
           </article>
           <article class="step-card">
             <div class="step-index">03</div>
-            <h3 data-i18n="s3_title">Capture, Preview &amp; Bagikan</h3>
-            <p data-i18n="s3_body">Ambil foto, isi form otomatis lewat OCR/QR plugin, tinjau di Preview, lalu bagikan versi Clean, Stamped, PDF, IMG+JSON, atau antrekan ke Outbox.</p>
+            <h3 data-i18n="s3_title">Rekam Foto/Video, Isi Form &amp; Ekspor PDF</h3>
+            <p data-i18n="s3_body">Ambil foto atau rekam video ber-watermark real-time, isi Form Studio (Auto-Fill OCR/QR + tanda tangan), lalu bagikan Berita Acara PDF, CSV, ZIP, Clean, atau Stamped.</p>
           </article>
         </div>
       </div>
@@ -398,7 +406,7 @@
           </details>
           <details class="faq-item">
             <summary data-i18n="faq3_q">Kenapa paket bahasa OCR tidak langsung dibundel di APK?</summary>
-            <p data-i18n="faq3_a">Agar ukuran APK tetap ringan (~14 MB) dan bebas izin jaringan diam-diam. Anda bisa mengimpor file .traineddata sendiri secara offline atau memilih opt-in unduh sekali dari menu Models.</p>
+            <p data-i18n="faq3_a">Agar ukuran APK tetap ramping (~17.8 MB) dan bebas izin jaringan diam-diam. Anda bisa mengimpor file .traineddata sendiri secara offline atau memilih opt-in unduh sekali dari menu Models.</p>
           </details>
           <details class="faq-item">
             <summary data-i18n="faq4_q">Apakah foto galeri yang diimpor bisa dipakai untuk bukti Managed Capture?</summary>

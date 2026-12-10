@@ -37,7 +37,7 @@
       eyebrow: 'Gratis · Offline-First · Ekosistem Plugin Terbuka',
       hero_title: 'Kamera lapangan gratis dengan ekosistem plugin modular.',
       hero_lead:
-        'GLC Capture adalah aplikasi kamera native gratis yang langsung siap pakai tanpa akun dan tanpa internet. Foto asli tetap utuh ber-SHA-256, dilengkapi GPS opsional, OCR & QR lokal, ekspor Clean bebas EXIF, PDF, dan ekosistem plugin deklaratif (Form, Stempel, Ekstraktor OCR/QR, & Konektor) tanpa perlu modifikasi APK.',
+        'GLC Capture adalah kamera lapangan native gratis (tanpa login & 100% offline) dengan stempel waktu presisi di foto maupun video MP4 real-time, Form Studio & No-Code Builder (OCR/QR Auto-Fill, tanda tangan digital, PDF Berita Acara), serta ekosistem plugin JSON tanpa modifikasi APK.',
       hero_cta_primary: 'Unduh Gratis — APK Android (ARM64)',
       hero_cta_secondary: 'Lihat Semua Pilihan',
       spec_offline_label: 'Software Gratis',
@@ -45,37 +45,43 @@
       spec_privacy_label: 'Ekosistem Plugin',
       spec_privacy_val: 'JSON non-APK · BYOR & QR',
       spec_size_label: 'Ukuran APK ARM64',
-      spec_size_val: '17.66 MB · Android 8.0+',
+      spec_size_val: '17.79 MB · Android 8.0+',
       preview_label: 'Simulasi Ekspor Langsung',
       mode_clean: 'Clean',
       mode_stamped: 'Stamped',
       mode_pdf: 'PDF',
       mode_managed: 'Managed',
       pillars_kicker: 'Kenapa GLC Capture',
-      pillars_title: 'Satu instrumen kamera gratis yang berkembang lewat plugin.',
+      pillars_title: 'Kamera timestamp lengkap, Form Studio pintar, & video watermark dalam satu aplikasi.',
       pillars_sub:
-        'Tidak memaksa login, tidak mengunggah foto diam-diam, dan memungkinkan tim atau komunitas menambahkan alur kerja lapangan baru hanya lewat bundel plugin JSON.',
-      p1_title: 'Gratis & Langsung Pakai Offline',
+        'Tidak memaksa login, tanpa iklan, tetap 100% offline, dan dilengkapi Form Studio + No-Code Builder + video MP4 watermark tanpa bloat FFmpeg.',
+      p1_title: 'Timestamp Foto & Video MP4 Real-Time',
       p1_body:
-        'Buka aplikasi di mode pesawat sekalipun. Kamera CameraX (flip, flash, tap-to-focus) menyimpan foto asli tanpa mengubah piksel, lengkap dengan sidik jari SHA-256.',
-      p2_title: 'Plugin Deklaratif, OCR & QR Lokal',
+        'Pilih 7 template stempel, atur 4 posisi sudut, ukuran font, opasitas, kompas offline, format 12/24 jam, serta rekam video MP4 ber-watermark langsung di GPU CameraX tanpa FFmpeg.',
+      p2_title: 'Form Studio, Auto-Fill & Tanda Tangan',
       p2_body:
-        'Pasang plugin workflow (FormSchema, preset Stempel, ekstraktor OCR/QR, dan konektor) via file JSON atau katalog BYOR. Ekstraksi OCR Tesseract & pindai QR ZXing jalan 100% lokal.',
+        'Isi checklist inspeksi, multi-pilihan, tanda tangan jari, dan multi-foto dalam 1 Field Record. Gunakan 1-tap OCR/QR Auto-Fill atau rancang form baru langsung lewat No-Code Builder.',
       p3_title: 'Privasi Transparan & Mode Managed',
       p3_body:
-        'Ekspor Clean selalu menghapus GPS EXIF dan metadata. Saat perlu kepatuhan organisasi, aktifkan sesi Managed Capture secara eksplisit tanpa mengubah setelan personal Anda.',
-      f1_title: 'Lima Format Ekspor dalam Satu Ketukan',
+        'Original selalu utuh ber-SHA-256, ekspor Clean menghapus GPS EXIF, Auto-Address mati secara default, dan sesi Managed Policy hanya aktif dengan izin eksplisit pengguna.',
+      f1_title: 'Viewfinder Pro & 7 Template Watermark',
       f1_body:
-        'Bagikan Clean JPEG, Stamped JPEG (panel bawah/atas/overlay), Original (dengan peringatan GPS), Scan-to-PDF 1.4 dengan teks OCR yang bisa dicari, atau paket IMG + JSON.',
-      f2_title: 'Import Foto Universal & Jujur Sumber',
+        'Grid 3×3, timer 3s/10s, rasio 4:3/16:9/1:1/Full, kontrol EV/zoom, kompas kardinal offline, logo kustom, serta Auto-Save salinan berstempel ke Galeri HP.',
+      f2_title: 'Form Studio, OCR/QR Auto-Fill & No-Code Builder',
       f2_body:
-        'Terima foto JPEG/PNG/WebP dari galeri atau Share aplikasi lain (termasuk multi-foto). Foto impor selalu ditandai source=imported dan tidak bisa diklaim sebagai bukti Managed.',
-      f3_title: 'Check-in / Check-out Kunjungan Lokal',
+        'Pilih siklus Auto-Clear per foto atau Sticky Batch. Ekstrak nominal struk, tanggal, jam, atau QR aset otomatis lalu tanda tangani di kanvas jari atau buat template baru berformat JSON.',
+      f3_title: 'Video Watermark MP4 (Tanpa FFmpeg)',
       f3_body:
-        'Catat riwayat kunjungan lapangan beserta GPS dan tag QR secara offline. Status lokal selalu ditampilkan jujur (local_only) sampai diverifikasi server.',
-      f4_title: 'Outbox Idempoten & Verification QR',
+        'Mode VIDEO membakar stempel jam, GPS, kompas, & catatan proyek langsung lewat CameraX OverlayEffect dengan tambahan ukuran APK hanya +33 KB, lengkap dengan pemutar Video offline.',
+      f4_title: 'Berita Acara PDF, A4 Report, Excel CSV & ZIP',
       f4_body:
-        'Antrekan draft ke CompanyBook / Rex, CommandHub, GLC Workspace, atau AI/MCP dengan Idempotency-Key. Pengiriman hanya terjadi atas konfirmasi eksplisit Anda dan menghasilkan Verify QR server.',
+        'Ekspor dokumen Berita Acara PDF lengkap dengan checklist, multi-foto bukti & tanda tangan, atau pilih batch foto di Galeri ke Work Report A4 (1/2/4 foto/hal), CSV, dan ZIP.',
+      f5_title: 'Manajemen Proyek, Check-in & Pencarian FTS4',
+      f5_body:
+        'Kelompokkan hasil tangkapan ke folder Proyek terpisah, catat Check-in/Check-out kunjungan lokal beserta QR, dan cari teks OCR atau isi form secara instan di perangkat.',
+      f6_title: 'Ekosistem Plugin JSON & Outbox Idempoten',
+      f6_body:
+        'Tambahkan workflow baru (Rex, Konstruksi QA, Audit, atau katalog BYOR) tanpa update APK, lalu kirim draft secara aman ke CompanyBook / CommandHub dengan Verification QR.',
       dl_kicker: 'Unduh GLC Capture',
       dl_title: 'Pilih versi APK yang sesuai perangkat Anda',
       dl_sub:
@@ -109,9 +115,9 @@
       copy_btn: 'Salin',
       copied_btn: 'Tersalin!',
       qa_notice:
-        'Catatan Beta: GLC Capture gratis digunakan. APK pre-release saat ini bertanda tangan debug untuk uji pakai harian & QA perangkat; hindari untuk bukti hukum sensitif sebelum rilis release-signed.',
+        'Catatan Rilis: GLC Capture gratis digunakan dan seluruh APK publik di atas telah bertanda tangan release (RSA-4096). Pembaruan aplikasi berikutnya dapat langsung dicek dari Settings → Software Update.',
       plat_android_status: 'APK Tersedia',
-      plat_android_desc: 'Kotlin + CameraX, ABI splits (ARM64 14.2 MB), Tesseract OCR offline, ZXing QR, PDF 1.4, Managed Mode, Outbox & Plugin Manager.',
+      plat_android_desc: 'Kotlin + CameraX (Foto & Video Watermark tanpa FFmpeg), ARM64 17.79 MB, Form Studio & No-Code Builder, Tesseract OCR, ZXing QR, PDF Berita Acara & Report A4.',
       plat_ios_status: 'Build CI Hijau',
       plat_ios_desc: 'Native SwiftUI + AVFoundation + Apple Vision OCR/QR + PDFKit (lulus xcodebuild iOS Simulator CI). TestFlight menyusul.',
       plat_harmony_status: 'Stage-Model M1',
@@ -125,9 +131,9 @@
       s2_title: 'Tambah Plugin & OCR Offline (Opsional)',
       s2_body:
         'Pasang plugin alur kerja (struk Rex, inspeksi konstruksi, audit, atau katalog BYOR Anda) via menu Plugins, serta aktifkan paket bahasa OCR lokal di menu Models.',
-      s3_title: 'Capture, Preview & Bagikan',
+      s3_title: 'Rekam Foto/Video, Isi Form & Ekspor PDF',
       s3_body:
-        'Ambil foto, isi form otomatis lewat OCR/QR plugin, tinjau di Preview, lalu bagikan versi Clean, Stamped, PDF, IMG+JSON, atau antrekan ke Outbox.',
+        'Ambil foto atau rekam video ber-watermark real-time, isi Form Studio (Auto-Fill OCR/QR + tanda tangan), lalu bagikan Berita Acara PDF, CSV, ZIP, Clean, atau Stamped.',
       contracts_kicker: 'Plugin SDK & Kontrak Terbuka',
       contracts_title: 'Core kamera gratis, ekosistem plugin terbuka berbasis JSON',
       contracts_sub:
@@ -145,7 +151,7 @@
         'Clean menghapus seluruh EXIF GPS, stempel visual, nilai form, dan teks OCR — cocok untuk berbagi secara privat. Stamped merender ringkasan form/waktu/GPS ke panel visual tanpa membawa EXIF GPS. Original membagikan file JPEG asli (aplikasi akan menampilkan peringatan privasi bila mengandung GPS).',
       faq3_q: 'Kenapa paket bahasa OCR tidak langsung dibundel di APK?',
       faq3_a:
-        'Agar ukuran APK tetap ringan (~14 MB) dan bebas izin jaringan diam-diam. Anda bisa mengimpor file .traineddata sendiri secara offline atau memilih opt-in unduh sekali dari menu Models.',
+        'Agar ukuran APK tetap ramping (~17.8 MB) dan bebas izin jaringan diam-diam. Anda bisa mengimpor file .traineddata sendiri secara offline atau memilih opt-in unduh sekali dari menu Models.',
       faq4_q: 'Apakah foto galeri yang diimpor bisa dipakai untuk bukti Managed Capture?',
       faq4_a:
         'Tidak. Sesuai kontrak GLC Capture, foto impor selalu ditandai source=imported dan otomatis ditolak oleh validasi kebijakan Managed Capture agar integritas bukti lapangan tetap jujur.',
@@ -168,7 +174,7 @@
       eyebrow: 'Free Software · Offline-First · Open Plugin Ecosystem',
       hero_title: 'Free field camera powered by a modular plugin ecosystem.',
       hero_lead:
-        'GLC Capture is a free, standalone native camera app with zero login required. Keep immutable SHA-256 originals with optional foreground GPS, offline OCR & QR, EXIF-free Clean exports, searchable PDFs, and declarative non-APK plugins (Forms, Stamp Presets, OCR/QR Extractors, and Connectors).',
+        'GLC Capture is a free, zero-login offline native camera with precision timestamps on photos and real-time MP4 videos (no FFmpeg), a full-screen Form Studio & No-Code Builder (OCR/QR Auto-Fill, digital signature, PDF field reports), and declarative JSON plugins.',
       hero_cta_primary: 'Free Download — Android APK (ARM64)',
       hero_cta_secondary: 'All Download Options',
       spec_offline_label: 'Free Software',
@@ -176,37 +182,43 @@
       spec_privacy_label: 'Plugin Ecosystem',
       spec_privacy_val: 'Non-APK JSON · BYOR & QR',
       spec_size_label: 'ARM64 APK Size',
-      spec_size_val: '17.66 MB · Android 8.0+',
+      spec_size_val: '17.79 MB · Android 8.0+',
       preview_label: 'Live Export Simulator',
       mode_clean: 'Clean',
       mode_stamped: 'Stamped',
       mode_pdf: 'PDF',
       mode_managed: 'Managed',
       pillars_kicker: 'Why GLC Capture',
-      pillars_title: 'One free camera instrument that expands through plugins.',
+      pillars_title: 'Full timestamp camera, smart Form Studio, & watermarked video in one app.',
       pillars_sub:
-        'No forced sign-in, zero silent uploads, and a clean declarative plugin layer so teams and developers can add new field workflows via JSON bundles.',
-      p1_title: 'Free & Instant Offline Capture',
+        'Zero forced sign-in, ad-free, 100% offline-first, and packed with Form Studio + No-Code Builder + zero-FFmpeg MP4 video stamping.',
+      p1_title: 'Photo & Real-Time Video Timestamping',
       p1_body:
-        'Works in airplane mode from day one. Native CameraX (flip, flash, tap-to-focus) saves pixel-unmodified originals with SHA-256 integrity hashes.',
-      p2_title: 'Declarative Plugins, Local OCR & QR',
+        'Choose from 7 stamp templates, 4 corners, font scale, opacity, offline compass, 12h/24h time, and GPU-rendered watermarked MP4 video via CameraX OverlayEffect without FFmpeg bloat.',
+      p2_title: 'Form Studio, Auto-Fill & Signatures',
       p2_body:
-        'Install workflow plugins (FormSchema, Stamp presets, OCR/QR field extractors, and connectors) via JSON file or BYOR catalog. Tesseract OCR and ZXing QR run 100% on device.',
-      p3_title: 'Explicit Privacy & Managed Isolation',
+        'Complete checklists, multi-choice fields, finger signatures, and multi-photo Field Records. Run 1-tap OCR/QR Auto-Fill or build custom JSON form templates in-app with the No-Code Builder.',
+      p3_title: 'Transparent Privacy & Managed Mode',
       p3_body:
-        'Clean exports strip GPS EXIF and form metadata by design. Organization Managed Capture policies apply only inside an explicit session and never rewrite personal defaults.',
-      f1_title: 'Five Export Formats in One Tap',
+        'Originals remain pixel-untouched with SHA-256 hashes, Clean exports strip GPS EXIF, Auto-Address stays OFF by default, and Managed Policies activate only with explicit consent.',
+      f1_title: 'Pro Viewfinder & 7 Live Watermark Templates',
       f1_body:
-        'Share Clean JPEG, Stamped JPEG (bottom/top/overlay panel), Original (with GPS privacy warning), pure PDF 1.4 with searchable OCR text, or IMG + JSON sidecar packets.',
-      f2_title: 'Universal Import with Honest Provenance',
+        'Includes 3×3 grid, 3s/10s timer, 4:3/16:9/1:1/Full aspect ratios, EV & zoom sliders, offline cardinal compass, custom brand logo, and optional Auto-Save to Device Gallery.',
+      f2_title: 'Form Studio, OCR/QR Auto-Fill & No-Code Builder',
       f2_body:
-        'Import JPEG/PNG/WebP from gallery or OS Share (including multi-photo). Imported images always stay source=imported and can never pass managed capture checks.',
-      f3_title: 'Local Visit Check-in / Check-out',
+        'Switch between Auto-Clear and Sticky Batch per shot. Auto-fill receipt totals, dates, times, and asset QRs offline, sign on canvas, or design and export custom FormSchema v1 templates.',
+      f3_title: 'Watermarked MP4 Video (Zero FFmpeg)',
       f3_body:
-        'Track field visit timestamps, optional GPS, and QR tags completely offline. Local visits explicitly remain local_only until verified by a backend.',
-      f4_title: 'Idempotent Outbox & Verification QR',
+        'VIDEO mode burns live clock, GPS, compass, and project details straight through CameraX OverlayEffect with only +33 KB APK overhead, plus an offline in-app MP4 player.',
+      f4_title: 'Field Record PDF, A4 Reports, Excel CSV & ZIP',
       f4_body:
-        'Stage drafts for CompanyBook / Rex, CommandHub, GLC Workspace, or AI/MCP with Idempotency-Key. Uploads require explicit user consent and render server Verification QRs.',
+        'Export structured Field Record PDFs with checklists, evidence photos & signature, or multi-select Gallery batches to A4 PDFs (1/2/4 per page), CSV spreadsheets, and ZIP archives.',
+      f5_title: 'Project Folders, Local Visits & FTS4 Search',
+      f5_body:
+        'Organize captures into Project folders, track offline Check-in/Check-out visits with QR codes, and search OCR text and form entries instantaneously on device.',
+      f6_title: 'Open JSON Plugin SDK & Idempotent Outbox',
+      f6_body:
+        'Add new workflows (Rex receipts, Construction QA, Audits, or BYOR catalogs) without modifying the APK, and submit drafts explicitly to CompanyBook / CommandHub with Verification QR.',
       dl_kicker: 'Download GLC Capture',
       dl_title: 'Pick the free APK built for your Android device',
       dl_sub:
@@ -240,9 +252,9 @@
       copy_btn: 'Copy',
       copied_btn: 'Copied!',
       qa_notice:
-        'Beta Notice: GLC Capture is free software. Current pre-release APKs are debug-signed for daily testing & device QA; avoid using debug builds for sensitive legal evidence until release-signed.',
+        'Release Notice: GLC Capture is free software and all public APKs above are release-signed (RSA-4096). Future updates can be checked directly from Settings → Software Update.',
       plat_android_status: 'APK Ready',
-      plat_android_desc: 'Kotlin + CameraX, ABI splits (ARM64 14.2 MB), offline Tesseract OCR, ZXing QR, PDF 1.4, Managed Mode, Outbox & Plugin Manager.',
+      plat_android_desc: 'Kotlin + CameraX (Photo & Video Watermark without FFmpeg), ARM64 17.79 MB, Form Studio & No-Code Builder, offline Tesseract OCR, ZXing QR, Field Record & A4 PDFs.',
       plat_ios_status: 'CI Build Green',
       plat_ios_desc: 'Native SwiftUI + AVFoundation + Apple Vision OCR/QR + PDFKit (passing macOS iOS Simulator CI). TestFlight next.',
       plat_harmony_status: 'Stage-Model M1',
@@ -256,9 +268,9 @@
       s2_title: 'Add Plugins & Offline OCR (Optional)',
       s2_body:
         'Install workflow plugins (Rex receipts, construction QA, audits, or your own BYOR catalog) via Plugins, and enable local OCR language packs via Models.',
-      s3_title: 'Capture, Preview & Share',
+      s3_title: 'Capture Photo/Video, Fill Forms & Export PDF',
       s3_body:
-        'Take a photo, let plugin OCR/QR extractors pre-fill fields, inspect in Preview, then share Clean, Stamped, PDF, IMG+JSON, or stage drafts in Outbox.',
+        'Snap stamped photos or record live watermarked MP4 videos, complete Form Studio checklists with OCR/QR Auto-Fill & signature, then share Field Record PDFs, CSVs, ZIPs, Clean, or Stamped exports.',
       contracts_kicker: 'Open Plugin SDK & Contracts',
       contracts_title: 'Free native camera core, open JSON plugin ecosystem',
       contracts_sub:
@@ -276,7 +288,7 @@
         'Clean strips all GPS EXIF, visual stamps, form fields, and OCR text for private sharing. Stamped renders selected form/time/GPS metadata into a visual panel while stripping GPS EXIF. Original shares the unmodified JPEG after showing a GPS privacy warning.',
       faq3_q: 'Why are OCR language packs not bundled inside the APK?',
       faq3_a:
-        'To keep the ARM64 APK lean (~14 MB) with zero hidden network fetches. Import local .traineddata files offline or opt in once via the Models menu.',
+        'To keep the ARM64 APK lean (~17.8 MB) with zero hidden network fetches. Import local .traineddata files offline or opt in once via the Models menu.',
       faq4_q: 'Can imported gallery photos be used as Managed Capture evidence?',
       faq4_a:
         'No. Imported photos always retain source=imported and are rejected by Managed Capture policy validation so evidence provenance stays honest.',
@@ -567,6 +579,9 @@ Authorization: Bearer <session-token>
 
     const heroSize = document.getElementById('hero-arm64-size');
     if (heroSize && assets.arm64.size) heroSize.textContent = `${tag} · ${assets.arm64.size}`;
+
+    const heroSpecSize = document.getElementById('hero-spec-size');
+    if (heroSpecSize && assets.arm64.size) heroSpecSize.textContent = `${assets.arm64.size} · Android 8.0+`;
 
     const adbCmd = document.getElementById('adb-command');
     if (adbCmd) adbCmd.textContent = `adb install -r ${assets.arm64.name}`;
