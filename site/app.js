@@ -1,22 +1,22 @@
 (() => {
   const REPO = 'glc-works/glc-capture-releases';
   const RELEASES_URL = `https://github.com/${REPO}/releases`;
-  const FALLBACK_TAG = 'v0.13.0-beta';
+  const FALLBACK_TAG = 'v0.14.0-beta';
   const PLUGIN_CATALOG_DEEPLINK = 'glccapture://plugin?catalog=https://glc-works.github.io/glc-capture-releases/plugins/catalog.json';
   const FALLBACK_ASSETS = {
     arm64: {
       url: `${RELEASES_URL}/download/${FALLBACK_TAG}/glc-capture-${FALLBACK_TAG}-arm64-v8a-release.apk`,
-      size: '17.76 MB',
+      size: '17.79 MB',
       name: `glc-capture-${FALLBACK_TAG}-arm64-v8a-release.apk`,
     },
     armv7: {
       url: `${RELEASES_URL}/download/${FALLBACK_TAG}/glc-capture-${FALLBACK_TAG}-armeabi-v7a-release.apk`,
-      size: '15.84 MB',
+      size: '15.87 MB',
       name: `glc-capture-${FALLBACK_TAG}-armeabi-v7a-release.apk`,
     },
     universal: {
       url: `${RELEASES_URL}/download/${FALLBACK_TAG}/glc-capture-${FALLBACK_TAG}-universal-release.apk`,
-      size: '38.39 MB',
+      size: '38.42 MB',
       name: `glc-capture-${FALLBACK_TAG}-universal-release.apk`,
     },
     checksums: {
