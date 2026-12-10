@@ -1,22 +1,22 @@
 (() => {
   const REPO = 'glc-works/glc-capture-releases';
   const RELEASES_URL = `https://github.com/${REPO}/releases`;
-  const FALLBACK_TAG = 'v0.14.1-beta';
+  const FALLBACK_TAG = 'v0.15.0-beta';
   const PLUGIN_CATALOG_DEEPLINK = 'glccapture://plugin?catalog=https://glc-works.github.io/glc-capture-releases/plugins/catalog.json';
   const FALLBACK_ASSETS = {
     arm64: {
       url: `${RELEASES_URL}/download/${FALLBACK_TAG}/glc-capture-${FALLBACK_TAG}-arm64-v8a-release.apk`,
-      size: '17.80 MB',
+      size: '17.82 MB',
       name: `glc-capture-${FALLBACK_TAG}-arm64-v8a-release.apk`,
     },
     armv7: {
       url: `${RELEASES_URL}/download/${FALLBACK_TAG}/glc-capture-${FALLBACK_TAG}-armeabi-v7a-release.apk`,
-      size: '15.88 MB',
+      size: '15.90 MB',
       name: `glc-capture-${FALLBACK_TAG}-armeabi-v7a-release.apk`,
     },
     universal: {
       url: `${RELEASES_URL}/download/${FALLBACK_TAG}/glc-capture-${FALLBACK_TAG}-universal-release.apk`,
-      size: '38.43 MB',
+      size: '38.45 MB',
       name: `glc-capture-${FALLBACK_TAG}-universal-release.apk`,
     },
     checksums: {
@@ -45,7 +45,7 @@
       spec_privacy_label: 'Ekosistem Plugin',
       spec_privacy_val: 'JSON non-APK · BYOR & QR',
       spec_size_label: 'Ukuran APK ARM64',
-      spec_size_val: '17.80 MB · Android 8.0+',
+      spec_size_val: '17.82 MB · Android 8.0+',
       preview_label: 'Simulasi Ekspor Langsung',
       mode_clean: 'Clean',
       mode_stamped: 'Stamped',
@@ -117,7 +117,7 @@
       qa_notice:
         'Catatan Rilis: GLC Capture gratis digunakan dan seluruh APK publik di atas telah bertanda tangan release (RSA-4096). Pembaruan aplikasi berikutnya dapat langsung dicek dari Settings → Software Update.',
       plat_android_status: 'APK Tersedia',
-      plat_android_desc: 'Kotlin + CameraX (Foto & Video Watermark tanpa FFmpeg), ARM64 17.80 MB, Form Studio & No-Code Builder, Tesseract OCR, ZXing QR, PDF Berita Acara & Report A4.',
+      plat_android_desc: 'Kotlin + CameraX (Foto & Video Watermark tanpa FFmpeg), ARM64 17.82 MB, Form Studio & No-Code Builder, Tesseract OCR, ZXing QR, PDF Berita Acara & Report A4.',
       plat_ios_status: 'Build CI Hijau',
       plat_ios_desc: 'Native SwiftUI + AVFoundation + Apple Vision OCR/QR + PDFKit (lulus xcodebuild iOS Simulator CI). TestFlight menyusul.',
       plat_harmony_status: 'Stage-Model M1',
@@ -182,7 +182,7 @@
       spec_privacy_label: 'Plugin Ecosystem',
       spec_privacy_val: 'Non-APK JSON · BYOR & QR',
       spec_size_label: 'ARM64 APK Size',
-      spec_size_val: '17.80 MB · Android 8.0+',
+      spec_size_val: '17.82 MB · Android 8.0+',
       preview_label: 'Live Export Simulator',
       mode_clean: 'Clean',
       mode_stamped: 'Stamped',
@@ -254,7 +254,7 @@
       qa_notice:
         'Release Notice: GLC Capture is free software and all public APKs above are release-signed (RSA-4096). Future updates can be checked directly from Settings → Software Update.',
       plat_android_status: 'APK Ready',
-      plat_android_desc: 'Kotlin + CameraX (Photo & Video Watermark without FFmpeg), ARM64 17.80 MB, Form Studio & No-Code Builder, offline Tesseract OCR, ZXing QR, Field Record & A4 PDFs.',
+      plat_android_desc: 'Kotlin + CameraX (Photo & Video Watermark without FFmpeg), ARM64 17.82 MB, Form Studio & No-Code Builder, offline Tesseract OCR, ZXing QR, Field Record & A4 PDFs.',
       plat_ios_status: 'CI Build Green',
       plat_ios_desc: 'Native SwiftUI + AVFoundation + Apple Vision OCR/QR + PDFKit (passing macOS iOS Simulator CI). TestFlight next.',
       plat_harmony_status: 'Stage-Model M1',
