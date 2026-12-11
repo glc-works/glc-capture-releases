@@ -685,6 +685,111 @@ img {
   color: var(--accent);
 }
 
+.download-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.channels-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.channel-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+}
+
+.channel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.channel-card .apk-badge {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.channel-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.channel-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.channel-desc {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.channel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.channel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.channel-btn:hover {
+  border-color: var(--accent);
+  background: var(--bg-subtle);
+}
+
+.channel-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.channel-btn.primary:hover {
+  filter: brightness(1.06);
+}
+
+.fp-note {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.fp-note code {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-secondary);
+  word-break: break-all;
+}
+
 .release-sidebar {
   background: var(--bg-canvas);
   border: 1px solid var(--border);
@@ -718,7 +823,8 @@ img {
 }
 
 .qr-tabs {
-  display: inline-flex;
+  display: flex;
+  flex-wrap: wrap;
   background: var(--bg-canvas);
   border: 1px solid var(--border);
   border-radius: 6px;
@@ -1263,11 +1369,13 @@ img {
     margin-bottom: 24px;
   }
 
-  .apk-grid {
+  .apk-grid,
+  .channels-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .apk-card,
+  .channel-card,
   .release-sidebar,
   .feature-row,
   .step-card {
@@ -1281,13 +1389,15 @@ img {
 
   .qr-tabs {
     width: 100%;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
   }
 
   .qr-tab {
+    flex: 1 1 30%;
     text-align: center;
-    padding: 5px 6px;
+    padding: 6px 6px;
   }
 
   .qr-body {

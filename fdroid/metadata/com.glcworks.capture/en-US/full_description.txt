@@ -1,0 +1,9 @@
+GLC Capture is a free, zero-login offline-first native field camera built for inspections, logistics, receipts, and civil engineering documentation.
+
+Features:
+- Photo & real-time MP4 video timestamping rendered on CameraX GPU without FFmpeg bloat
+- 7 customizable stamp templates, 4 corner placements, offline city geocoder, compass & custom logo
+- Full-screen Form Studio & No-Code Form Builder with checklists, signatures & multi-photo Field Records
+- Offline Tesseract OCR & ZXing QR Auto-Fill plus instant local FTS4 full-text search
+- Privacy-respecting exports: Clean (GPS EXIF stripped), Stamped, Original (SHA-256 hash), Berita Acara PDF, A4 Work Report PDF, CSV & ZIP
+- Modular declarative JSON Plugin SDK (BYOR catalogs) and optional consent-gated Outbox connectors

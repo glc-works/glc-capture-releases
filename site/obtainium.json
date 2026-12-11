@@ -1,0 +1,13 @@
+{
+  "apps": [
+    {
+      "id": "com.glcworks.capture",
+      "url": "https://github.com/glc-works/glc-capture-releases",
+      "author": "GLC Works",
+      "name": "GLC Capture",
+      "preferredApkIndex": 0,
+      "additionalSettings": "{\"includePrereleases\":true,\"fallbackToOlderReleases\":true,\"verifyLatestTag\":false,\"autoApkFilterByArch\":true,\"appName\":\"GLC Capture\"}"
+    }
+  ],
+  "settings": null
+}

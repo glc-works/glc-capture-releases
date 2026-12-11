@@ -1,0 +1,21 @@
+Categories:
+  - Multimedia
+  - Office
+License: Proprietary
+AuthorName: GLC Works
+WebSite: https://glc-works.github.io/glc-capture-releases/
+SourceCode: https://github.com/glc-works/glc-capture-releases
+IssueTracker: https://github.com/glc-works/glc-capture-releases/issues
+Changelog: https://github.com/glc-works/glc-capture-releases/releases
+Name: GLC Capture
+Summary: Offline field camera with timestamps, Form Studio, OCR/QR & PDF reports
+Description: |-
+  GLC Capture is a free, zero-login offline-first native field camera built for inspections, logistics, receipts, and civil documentation.
+
+  Key capabilities:
+  * Real-time photo and MP4 video timestamping via GPU CameraX OverlayEffect (no FFmpeg bloat)
+  * 7 watermark templates, 4 corner placements, offline city geocoder, custom brand logo & compass
+  * Full-screen Form Studio & No-Code JSON Form Builder with checklists, finger signatures & multi-photo Field Records
+  * Offline Tesseract OCR & ZXing QR Auto-Fill plus local FTS4 search across photos and form fields
+  * Clean (EXIF GPS stripped), Stamped, Original (SHA-256 intact), Berita Acara PDF, A4 Work Report, CSV & ZIP exports
+  * Modular non-APK JSON Plugin SDK & BYOR catalogs with optional consent-gated Outbox connectors

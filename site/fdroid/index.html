@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLC Capture — Self-Hosted F-Droid Repository</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../#top">
+        <img class="brand-mark" src="../favicon.svg" alt="" width="32" height="32">
+        <span>GLC Capture</span>
+        <span class="brand-ver">F-Droid Repo</span>
+      </a>
+      <div class="nav-actions">
+        <a class="nav-cta" href="../#download">Kembali ke Unduh</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container" style="max-width: 760px;">
+      <p class="section-kicker">Self-Hosted F-Droid Repository</p>
+      <h1 style="font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 12px;">GLC Capture F-Droid Repo</h1>
+      <p style="color: var(--ink-secondary); margin: 0 0 24px;">
+        Tambahkan repositori ini di aplikasi <strong>F-Droid</strong>, <strong>Droid-ify</strong>, atau <strong>Neo Store</strong> untuk memasang dan memperbarui <code>com.glcworks.capture</code> secara otomatis dengan tanda tangan rilis resmi RSA-4096.
+      </p>
+
+      <div class="release-sidebar">
+        <div style="font-size:0.82rem;font-weight:700;color:var(--ink-secondary);margin-bottom:4px;">URL Repositori F-Droid (HTTPS + Fingerprint):</div>
+        <div class="copy-box" style="margin-bottom:14px;">
+          <code id="fdroid-repo-full">https://glc-works.github.io/glc-capture-releases/fdroid/repo?fingerprint=C74CB3F12F3B207A51E1299B030385E42B8AAE1A562F45A571ADEE357FE8647C</code>
+          <button type="button" class="copy-btn" data-copy-target="fdroid-repo-full">Salin</button>
+        </div>
+
+        <div style="font-size:0.82rem;font-weight:700;color:var(--ink-secondary);margin-bottom:4px;">SHA-256 Repo Fingerprint:</div>
+        <div class="copy-box" style="margin-bottom:18px;">
+          <code id="fdroid-fp">C74CB3F12F3B207A51E1299B030385E42B8AAE1A562F45A571ADEE357FE8647C</code>
+          <button type="button" class="copy-btn" data-copy-target="fdroid-fp">Salin</button>
+        </div>
+
+        <div class="hero-download-group" style="margin-bottom:0;">
+          <a class="btn-primary" href="fdroidrepos://glc-works.github.io/glc-capture-releases/fdroid/repo?fingerprint=C74CB3F12F3B207A51E1299B030385E42B8AAE1A562F45A571ADEE357FE8647C">
+            Buka di F-Droid / Droid-ify
+            <span class="btn-meta">fdroidrepos:// · SHA-256 Verified</span>
+          </a>
+          <a class="btn-secondary" href="../#download">Lihat QR &amp; Obtainium</a>
+        </div>
+      </div>
+
+      <div style="margin-top:24px;font-size:0.9rem;color:var(--ink-secondary);line-height:1.65;">
+        <strong>Catatan F-Droid 2.0+:</strong> Beberapa versi terbaru F-Droid menonaktifkan tautan <code>fdroidrepos://</code> dari browser. Bila tombol di atas tidak merespons, salin URL repositori di atas lalu tambahkan lewat menu <em>Settings → Repositories → +</em> (atau scan QR di halaman utama).
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const el = document.getElementById(btn.getAttribute('data-copy-target'));
+        if (!el) return;
+        try {
+          await navigator.clipboard.writeText(el.textContent.trim());
+          btn.textContent = 'Tersalin!';
+          setTimeout(() => { btn.textContent = 'Salin'; }, 1600);
+        } catch {}
+      });
+    });
+  </script>
+</body>
+</html>

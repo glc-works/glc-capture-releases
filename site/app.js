@@ -1,22 +1,40 @@
 (() => {
   const REPO = 'glc-works/glc-capture-releases';
   const RELEASES_URL = `https://github.com/${REPO}/releases`;
-  const FALLBACK_TAG = 'v0.15.0-beta';
+  const FALLBACK_TAG = 'v0.18.0-beta';
   const PLUGIN_CATALOG_DEEPLINK = 'glccapture://plugin?catalog=https://glc-works.github.io/glc-capture-releases/plugins/catalog.json';
+  const FDROID_FINGERPRINT = 'C74CB3F12F3B207A51E1299B030385E42B8AAE1A562F45A571ADEE357FE8647C';
+  const FDROID_REPO_HTTPS = `https://glc-works.github.io/glc-capture-releases/fdroid/repo?fingerprint=${FDROID_FINGERPRINT}`;
+  const OBTAINIUM_APP_CONFIG = {
+    id: 'com.glcworks.capture',
+    url: `https://github.com/${REPO}`,
+    author: 'GLC Works',
+    name: 'GLC Capture',
+    preferredApkIndex: 0,
+    additionalSettings: JSON.stringify({
+      includePrereleases: true,
+      fallbackToOlderReleases: true,
+      verifyLatestTag: false,
+      autoApkFilterByArch: true,
+      appName: 'GLC Capture',
+    }),
+  };
+  const OBTAINIUM_DEEPLINK = `obtainium://app/${encodeURIComponent(JSON.stringify(OBTAINIUM_APP_CONFIG))}`;
+  const OBTAINIUM_QR_DEEPLINK = `obtainium://add/https://github.com/${REPO}`;
   const FALLBACK_ASSETS = {
     arm64: {
       url: `${RELEASES_URL}/download/${FALLBACK_TAG}/glc-capture-${FALLBACK_TAG}-arm64-v8a-release.apk`,
-      size: '17.82 MB',
+      size: '17.93 MB',
       name: `glc-capture-${FALLBACK_TAG}-arm64-v8a-release.apk`,
     },
     armv7: {
       url: `${RELEASES_URL}/download/${FALLBACK_TAG}/glc-capture-${FALLBACK_TAG}-armeabi-v7a-release.apk`,
-      size: '15.90 MB',
+      size: '16.01 MB',
       name: `glc-capture-${FALLBACK_TAG}-armeabi-v7a-release.apk`,
     },
     universal: {
       url: `${RELEASES_URL}/download/${FALLBACK_TAG}/glc-capture-${FALLBACK_TAG}-universal-release.apk`,
-      size: '38.45 MB',
+      size: '38.56 MB',
       name: `glc-capture-${FALLBACK_TAG}-universal-release.apk`,
     },
     checksums: {
@@ -45,7 +63,7 @@
       spec_privacy_label: 'Ekosistem Plugin',
       spec_privacy_val: 'JSON non-APK · BYOR & QR',
       spec_size_label: 'Ukuran APK ARM64',
-      spec_size_val: '17.82 MB · Android 8.0+',
+      spec_size_val: '17.93 MB · Android 8.0+',
       preview_label: 'Simulasi Ekspor Langsung',
       mode_clean: 'Clean',
       mode_stamped: 'Stamped',
@@ -83,9 +101,9 @@
       f6_body:
         'Tambahkan workflow baru (Rex, Konstruksi QA, Audit, atau katalog BYOR) tanpa update APK, lalu kirim draft secara aman ke CompanyBook / CommandHub dengan Verification QR.',
       dl_kicker: 'Unduh GLC Capture',
-      dl_title: 'Pilih versi APK yang sesuai perangkat Anda',
+      dl_title: 'Pilih versi APK atau repo update otomatis',
       dl_sub:
-        'Semua paket APK diterbitkan gratis melalui GitHub Releases publik dengan checksum SHA-256 untuk verifikasi integritas.',
+        'Unduh langsung via GitHub Releases (dengan checksum SHA-256), atau hubungkan Obtainium & Self-Hosted F-Droid Repo untuk pembaruan otomatis.',
       apk_arm64_badge: 'Disarankan',
       apk_arm64_title: 'Android ARM64 (arm64-v8a)',
       apk_arm64_desc: 'Untuk mayoritas HP Android modern 64-bit. Paling ringan & hemat ruang.',
@@ -100,6 +118,17 @@
       apk_sha_desc: 'Cocokkan hash SHA-256 file APK setelah unduhan selesai.',
       apk_dl_action: 'Unduh →',
       apk_open_action: 'Buka →',
+      ch_obt_badge: 'Auto-Update GitHub',
+      ch_obt_title: 'Install & Update via Obtainium',
+      ch_obt_desc: 'Ambil rilis langsung dari GitHub Releases dengan konfigurasi pre-release & filter CPU otomatis.',
+      ch_obt_cta: '1-Tap ke Obtainium',
+      ch_obt_json: 'Unduh JSON',
+      ch_fdroid_badge: 'F-Droid · Droid-ify · Neo Store',
+      ch_fdroid_title: 'Self-Hosted F-Droid Repository',
+      ch_fdroid_desc: 'Tambahkan repo resmi GLC Capture di F-Droid, Droid-ify, atau Neo Store untuk update otomatis terverifikasi SHA-256.',
+      ch_fdroid_cta: 'Buka di F-Droid',
+      ch_fdroid_info: 'Panduan Repo',
+      ch_fdroid_fp_label: 'Fingerprint SHA-256:',
       meta_version: 'Versi terbaru',
       meta_package: 'Package ID',
       meta_minsdk: 'Minimal OS',
@@ -111,13 +140,15 @@
       qr_title: 'Pindai QR di HP',
       qr_desc_arm64: 'Arahkan kamera HP untuk langsung mengunduh APK ARM64 terbaru.',
       qr_desc_universal: 'Arahkan kamera HP untuk mengunduh APK Universal (semua CPU).',
+      qr_desc_obtainium: 'Pindai di HP untuk mengimpor GLC Capture langsung ke aplikasi Obtainium.',
+      qr_desc_fdroid: 'Pindai dari F-Droid / Droid-ify / Neo Store untuk menambahkan repo resmi GLC Capture.',
       qr_desc_plugin: 'Pindai di HP yang sudah terpasang GLC Capture untuk membuka Katalog Plugin Starter.',
       copy_btn: 'Salin',
       copied_btn: 'Tersalin!',
       qa_notice:
-        'Catatan Rilis: GLC Capture gratis digunakan dan seluruh APK publik di atas telah bertanda tangan release (RSA-4096). Pembaruan aplikasi berikutnya dapat langsung dicek dari Settings → Software Update.',
+        'Catatan Rilis: GLC Capture gratis digunakan dan seluruh APK publik di atas bertanda tangan release (RSA-4096). Pembaruan berikutnya tersedia otomatis lewat Obtainium, Self-Hosted F-Droid Repo, atau Settings → Software Update.',
       plat_android_status: 'APK Tersedia',
-      plat_android_desc: 'Kotlin + CameraX (Foto & Video Watermark tanpa FFmpeg), ARM64 17.82 MB, Form Studio & No-Code Builder, Tesseract OCR, ZXing QR, PDF Berita Acara & Report A4.',
+      plat_android_desc: 'Kotlin + CameraX (Foto & Video Watermark tanpa FFmpeg), ARM64 17.93 MB, Form Studio & No-Code Builder, Tesseract OCR, ZXing QR, PDF Berita Acara & Report A4.',
       plat_ios_status: 'Build CI Hijau',
       plat_ios_desc: 'Native SwiftUI + AVFoundation + Apple Vision OCR/QR + PDFKit (lulus xcodebuild iOS Simulator CI). TestFlight menyusul.',
       plat_harmony_status: 'Stage-Model M1',
@@ -143,6 +174,9 @@
       faq0_q: 'Apakah GLC Capture gratis? Apakah open source?',
       faq0_a:
         'GLC Capture 100% gratis untuk diunduh dan dipakai (seperti Rex) tanpa login wajib dan tanpa iklan. Kode inti aplikasi bersifat closed-source milik GLC Works, sementara kontrak Plugin SDK v1 (JSON Schema, preset form/stempel, ekstraktor OCR/QR, dan konektor Outbox) dibuka agar siapa pun bisa membangun plugin di atasnya.',
+      faq_updates_q: 'Bagaimana cara mendapatkan update otomatis lewat Obtainium atau F-Droid?',
+      faq_updates_a:
+        'Gunakan tombol 1-Tap Obtainium (atau impor obtainium.json) untuk melacak rilis langsung dari GitHub, atau tambahkan Self-Hosted F-Droid Repo kami ke aplikasi F-Droid, Droid-ify, maupun Neo Store. Kedua jalur memakai APK yang ditandatangani kunci rilis resmi RSA-4096 yang sama sehingga update mulus tanpa perlu hapus data.',
       faq1_q: 'Apakah saya wajib login atau punya akun GLC?',
       faq1_a:
         'Tidak. Mode Personal bekerja 100% offline tanpa akun, tanpa server, dan tanpa internet. Konektor server di menu Outbox bersifat opsional dan hanya aktif bila Anda sendiri yang mengonfigurasi URL tujuan.',
@@ -182,7 +216,7 @@
       spec_privacy_label: 'Plugin Ecosystem',
       spec_privacy_val: 'Non-APK JSON · BYOR & QR',
       spec_size_label: 'ARM64 APK Size',
-      spec_size_val: '17.82 MB · Android 8.0+',
+      spec_size_val: '17.93 MB · Android 8.0+',
       preview_label: 'Live Export Simulator',
       mode_clean: 'Clean',
       mode_stamped: 'Stamped',
@@ -220,9 +254,9 @@
       f6_body:
         'Add new workflows (Rex receipts, Construction QA, Audits, or BYOR catalogs) without modifying the APK, and submit drafts explicitly to CompanyBook / CommandHub with Verification QR.',
       dl_kicker: 'Download GLC Capture',
-      dl_title: 'Pick the free APK built for your Android device',
+      dl_title: 'Pick an APK or auto-update channel',
       dl_sub:
-        'Published directly via public GitHub Releases with SHA-256 checksums so you can verify every binary.',
+        'Download directly from public GitHub Releases (with SHA-256 checksums), or connect Obtainium & our Self-Hosted F-Droid Repo for automatic updates.',
       apk_arm64_badge: 'Recommended',
       apk_arm64_title: 'Android ARM64 (arm64-v8a)',
       apk_arm64_desc: 'Best for modern 64-bit Android phones. Smallest download (~61% smaller).',
@@ -237,6 +271,17 @@
       apk_sha_desc: 'Verify the SHA-256 digest of your downloaded APK file.',
       apk_dl_action: 'Download →',
       apk_open_action: 'View →',
+      ch_obt_badge: 'GitHub Auto-Update',
+      ch_obt_title: 'Install & Update via Obtainium',
+      ch_obt_desc: 'Track GitHub Releases directly with pre-release tracking and automatic CPU architecture filtering.',
+      ch_obt_cta: '1-Tap to Obtainium',
+      ch_obt_json: 'Download JSON',
+      ch_fdroid_badge: 'F-Droid · Droid-ify · Neo Store',
+      ch_fdroid_title: 'Self-Hosted F-Droid Repository',
+      ch_fdroid_desc: 'Add the official GLC Capture repo to F-Droid, Droid-ify, or Neo Store for SHA-256 verified auto-updates.',
+      ch_fdroid_cta: 'Open in F-Droid',
+      ch_fdroid_info: 'Repo Guide',
+      ch_fdroid_fp_label: 'SHA-256 Fingerprint:',
       meta_version: 'Latest release',
       meta_package: 'Package ID',
       meta_minsdk: 'Minimum OS',
@@ -248,13 +293,15 @@
       qr_title: 'Scan on Phone',
       qr_desc_arm64: 'Point your phone camera here to download the latest ARM64 APK directly.',
       qr_desc_universal: 'Point your phone camera here to download the Universal APK (all ABIs).',
+      qr_desc_obtainium: 'Scan on your phone to import GLC Capture straight into Obtainium.',
+      qr_desc_fdroid: 'Scan from F-Droid / Droid-ify / Neo Store to subscribe to the official GLC Capture repo.',
       qr_desc_plugin: 'Scan on a phone with GLC Capture installed to open the Starter Plugin Catalog.',
       copy_btn: 'Copy',
       copied_btn: 'Copied!',
       qa_notice:
-        'Release Notice: GLC Capture is free software and all public APKs above are release-signed (RSA-4096). Future updates can be checked directly from Settings → Software Update.',
+        'Release Notice: GLC Capture is free software and all public APKs above are release-signed (RSA-4096). Future updates work automatically via Obtainium, our Self-Hosted F-Droid Repo, or Settings → Software Update.',
       plat_android_status: 'APK Ready',
-      plat_android_desc: 'Kotlin + CameraX (Photo & Video Watermark without FFmpeg), ARM64 17.82 MB, Form Studio & No-Code Builder, offline Tesseract OCR, ZXing QR, Field Record & A4 PDFs.',
+      plat_android_desc: 'Kotlin + CameraX (Photo & Video Watermark without FFmpeg), ARM64 17.93 MB, Form Studio & No-Code Builder, offline Tesseract OCR, ZXing QR, Field Record & A4 PDFs.',
       plat_ios_status: 'CI Build Green',
       plat_ios_desc: 'Native SwiftUI + AVFoundation + Apple Vision OCR/QR + PDFKit (passing macOS iOS Simulator CI). TestFlight next.',
       plat_harmony_status: 'Stage-Model M1',
@@ -280,6 +327,9 @@
       faq0_q: 'Is GLC Capture free? Is it open source?',
       faq0_a:
         'GLC Capture is 100% free software (like Rex) with no forced account and no ads. The core native camera app is closed-source by GLC Works, while the Plugin SDK v1 contracts (JSON Schemas, form/stamp presets, OCR/QR extractors, and Outbox connector specs) are open so anyone can build plugins.',
+      faq_updates_q: 'How do automatic updates work with Obtainium or F-Droid?',
+      faq_updates_a:
+        'Tap 1-Tap to Obtainium (or import obtainium.json) to track GitHub Releases directly, or add our Self-Hosted F-Droid Repo in F-Droid, Droid-ify, or Neo Store. Both channels deliver the same RSA-4096 release-signed APKs for seamless in-place updates.',
       faq1_q: 'Do I need a GLC account or internet connection?',
       faq1_a:
         'No. Personal mode runs 100% offline with zero login and zero background network requests. The Outbox submission connector is strictly optional and only sends when you configure an endpoint and confirm consent.',
@@ -496,6 +546,14 @@ Authorization: Bearer <session-token>
       payload = activeAssets.universal.url;
       descText = dict.qr_desc_universal;
       captionText = `${activeReleaseTag} · universal · ${activeAssets.universal.size}`;
+    } else if (target === 'obtainium') {
+      payload = OBTAINIUM_QR_DEEPLINK;
+      descText = dict.qr_desc_obtainium;
+      captionText = 'obtainium://add/github.com/glc-works/glc-capture-releases';
+    } else if (target === 'fdroid') {
+      payload = FDROID_REPO_HTTPS;
+      descText = dict.qr_desc_fdroid;
+      captionText = 'glc-works.github.io/glc-capture-releases/fdroid/repo';
     } else if (target === 'plugin') {
       payload = PLUGIN_CATALOG_DEEPLINK;
       descText = dict.qr_desc_plugin;
@@ -505,6 +563,11 @@ Authorization: Bearer <session-token>
     qrContainer.innerHTML = window.GlcQr.toSvg(payload, { fg: '#111D2A', bg: '#FFFFFF', quiet: 3 });
     if (descEl) descEl.textContent = descText;
     if (captionEl) captionEl.textContent = captionText;
+  }
+
+  function wireChannelActions() {
+    const obtBtn = document.getElementById('btn-obtainium-install');
+    if (obtBtn) obtBtn.href = OBTAINIUM_DEEPLINK;
   }
 
   function setLanguage(lang) {
@@ -614,7 +677,7 @@ Authorization: Bearer <session-token>
       const isSignedRelease = rel.assets.some((a) => a.name.endsWith('-release.apk'));
       const signEl = document.getElementById('meta-signing-value');
       if (signEl && isSignedRelease) {
-        signEl.textContent = 'Release-signed';
+        signEl.textContent = 'Release-signed (RSA-4096)';
       }
 
       applyReleaseLinks(rel.tag_name, {
@@ -648,6 +711,7 @@ Authorization: Bearer <session-token>
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    wireChannelActions();
     document.querySelectorAll('.lang-btn').forEach((btn) => {
       btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
     });

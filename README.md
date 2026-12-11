@@ -4,9 +4,11 @@
 
 - **Landing Page & Downloads:** https://glc-works.github.io/glc-capture-releases/
 - **Public APK Releases:** https://github.com/glc-works/glc-capture-releases/releases
+- **Obtainium Auto-Update:** Import [`site/obtainium.json`](https://glc-works.github.io/glc-capture-releases/obtainium.json) or point Obtainium to `https://github.com/glc-works/glc-capture-releases`
+- **Self-Hosted F-Droid Repo:** `https://glc-works.github.io/glc-capture-releases/fdroid/repo?fingerprint=C74CB3F12F3B207A51E1299B030385E42B8AAE1A562F45A571ADEE357FE8647C` (F-Droid / Droid-ify / Neo Store)
 - **Official Starter Plugin Catalog (BYOR):** `https://glc-works.github.io/glc-capture-releases/plugins/catalog.json`
 
-> **Distribution Model:** GLC Capture is free software by GLC Works (core app source code is closed-source). This public repository distributes official APK releases, the landing page, and the open **Plugin SDK v1** JSON Schemas & starter plugins so anyone can build modular camera plugins without modifying the app binary.
+> **Distribution Model:** GLC Capture is free software by GLC Works (core app source code is closed-source). This public repository distributes official APK releases, the landing page, an automated self-hosted F-Droid repository, Obtainium configuration, and the open **Plugin SDK v1** JSON Schemas & starter plugins.
 
 ## Plugin SDK v1 (`contracts/`)
 

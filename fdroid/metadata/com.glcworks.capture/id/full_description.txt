@@ -1,0 +1,9 @@
+GLC Capture adalah kamera lapangan native offline-first gratis (tanpa login & tanpa iklan) untuk dokumentasi proyek, inspeksi sipil, logistik, dan struk.
+
+Fitur utama:
+- Timestamp foto & video MP4 real-time langsung di GPU CameraX tanpa FFmpeg
+- 7 template watermark, 4 posisi sudut, geocoder kota offline, kompas & logo kustom
+- Form Studio layar penuh & No-Code Builder dengan checklist, tanda tangan digital & multi-foto
+- Auto-Fill OCR Tesseract & QR ZXing offline serta pencarian teks instan FTS4 di perangkat
+- Pilihan ekspor transparan: Clean (bebas EXIF GPS), Stamped, Original (hash SHA-256 utuh), Berita Acara PDF, Work Report A4, CSV & ZIP
+- Ekosistem Plugin SDK JSON modular (BYOR) dan konektor Outbox opsional dengan izin eksplisit

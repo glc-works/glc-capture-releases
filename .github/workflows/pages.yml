@@ -1,8 +1,15 @@
-name: Deploy Landing Page & Plugin Catalog (GitHub Pages)
+name: Deploy Landing Page, Plugin Catalog & F-Droid Repo (GitHub Pages)
 on:
   push:
     branches: [main]
-    paths: ['site/**', '.github/workflows/pages.yml']
+    paths:
+      - 'site/**'
+      - 'fdroid/**'
+      - '.github/workflows/pages.yml'
+  release:
+    types: [published, edited, deleted]
+  schedule:
+    - cron: '0 4 * * *'
   workflow_dispatch:
 
 permissions:
@@ -17,16 +24,52 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'build-tools;35.0.0'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install fdroidserver from PyPI
+        run: python -m pip install --upgrade pip && pip install fdroidserver
+
+      - name: Build static site and signed F-Droid repository
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FDROID_KEYSTORE_B64: ${{ secrets.FDROID_KEYSTORE_B64 }}
+          FDROID_KEYSTORE_PASS: ${{ secrets.FDROID_KEYSTORE_PASS }}
+          FDROID_KEY_ALIAS: ${{ secrets.FDROID_KEY_ALIAS }}
+          FDROID_KEY_PASS: ${{ secrets.FDROID_KEY_PASS }}
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site/fdroid
+          cp -a site/. _site/
+          touch _site/.nojekyll
+          python fdroid/scripts/build_fdroid_repo.py \
+            --output-dir _site/fdroid \
+            --max-releases 2
+          ls -lh _site/fdroid/repo/
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: _site
       - name: Wait for artifact metadata consistency
         run: sleep 5
       - id: deployment
