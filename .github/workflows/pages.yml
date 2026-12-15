@@ -7,7 +7,7 @@ on:
       - 'fdroid/**'
       - '.github/workflows/pages.yml'
   release:
-    types: [published, edited, deleted]
+    types: [published, deleted]
   schedule:
     - cron: '0 4 * * *'
   workflow_dispatch:
