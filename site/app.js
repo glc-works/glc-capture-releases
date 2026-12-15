@@ -1,7 +1,7 @@
 (() => {
   const REPO = 'glc-works/glc-capture-releases';
   const RELEASES_URL = `https://github.com/${REPO}/releases`;
-  const FALLBACK_TAG = 'v0.18.0-beta';
+  const FALLBACK_TAG = 'v0.21.0-beta';
   const PLUGIN_CATALOG_DEEPLINK = 'glccapture://plugin?catalog=https://glc-works.github.io/glc-capture-releases/plugins/catalog.json';
   const FDROID_FINGERPRINT = 'C74CB3F12F3B207A51E1299B030385E42B8AAE1A562F45A571ADEE357FE8647C';
   const FDROID_REPO_HTTPS = `https://glc-works.github.io/glc-capture-releases/fdroid/repo?fingerprint=${FDROID_FINGERPRINT}`;
